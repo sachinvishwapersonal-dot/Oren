@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Oren",
   tagline: "Recovery you can check.",
   description:
-    "Chewable recovery tablets in India with exact per-tablet milligram disclosures: Night Recovery Capsule and Active Recovery.",
+    "Night Recovery Capsule and Active Recovery chewable tablets in glass bottles. Made with imported Tart Cherry, zero melatonin, and clear per-tablet milligram labels.",
   url: "https://oren.in",
   locale: "en_IN",
   countryCode: "IN",
@@ -40,116 +40,90 @@ export const navigation = {
 } as const;
 
 export const trustPoints = [
-  { title: "Declared mg/tablet", detail: "Exact per-tablet breakdown" },
-  { title: "Chewable format", detail: "No shaker or mixing needed" },
-  { title: "Standardised actives", detail: "KSM-66 (5%) & Bisglycinate 22%" },
-  { title: "Active B6 & Zinc", detail: "P-5-P & Zinc Citrate forms" },
-  { title: "Clear limits", detail: "When you don't need it" },
-  { title: "Coming soon", detail: "Pre-launch formula showcase" },
+  { title: "Imported Tart Cherry", detail: "In both formulas" },
+  { title: "Zero melatonin", detail: "No next-day grogginess" },
+  { title: "Full milligram labels", detail: "No proprietary blends" },
+  { title: "Glass bottles", detail: "30 chewable tablets" },
+  { title: "Batch lab tested", detail: "Published at launch" },
 ] as const;
 
 export const faqs = [
   {
-    question: "What does 'Recovery you can check' mean?",
+    question: "What makes Oren different from regular recovery supplements?",
     answer:
-      "Every Oren product is built around clear standards: exact active ingredients and standardisation percentages declared in mg per chewable tablet, clear guidance on when to use it and when rest or food is enough, and independent batch certificates published at launch.",
+      "Each chewable tablet pairs imported Tart Cherry extract with a complete recovery blend, exact milligram disclosure, and zero melatonin.",
   },
   {
-    question: "What is inside Night Recovery Capsule (Chewable tablets)?",
+    question: "What is inside Night Recovery Capsule?",
     answer:
-      "Each Night Recovery chewable tablet contains 100 mg Tart Cherry Extract (Generic), 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha Extract (5% Withanolides), and 50 mg L-Theanine.",
+      "Each chewable tablet contains 100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides), and 50 mg L-Theanine.",
   },
   {
-    question: "What is inside Active Recovery (Chewable tablets)?",
+    question: "What is inside Active Recovery?",
     answer:
-      "Each Active Recovery chewable tablet contains 200 mg Tart Cherry Extract (Generic), 200 mg L-Glutamine, 40 mg Vitamin C (Ascorbic Acid), 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (Pyridoxal-5-Phosphate).",
+      "Each chewable tablet contains 200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (Pyridoxal-5-Phosphate).",
   },
   {
-    question: "Why specify Magnesium Bisglycinate 22% and Pyridoxal-5-Phosphate?",
+    question: "Why is there zero melatonin in Night Recovery?",
     answer:
-      "Naming the exact chemical form and standardisation lets you verify what you are taking: Magnesium Bisglycinate 22% declares the chelate percentage directly, KSM-66 Ashwagandha is standardised to 5% Withanolides, Zinc is supplied as Zinc Citrate, and Vitamin B6 is supplied in its active coenzyme form, Pyridoxal-5-Phosphate (P-5-P).",
+      "Night Recovery supports calm evening wind-down using Magnesium Bisglycinate, KSM-66 Ashwagandha, L-Theanine, and Tart Cherry rather than synthetic melatonin hormones.",
   },
   {
-    question: "How do I use Night Recovery vs Active Recovery?",
+    question: "Why chewable tablets in glass bottles?",
     answer:
-      "Use Active Recovery after training sessions for daytime tart cherry, L-glutamine, vitamin C, zinc, and B6 support. Use Night Recovery in the evening on demanding training days for magnesium bisglycinate, KSM-66 ashwagandha, L-theanine, and tart cherry support.",
+      "Glass bottles protect sensitive botanical extracts, and chewable tablets deliver a measured milligram dose without mixing powders or carrying a shaker.",
   },
   {
-    question: "Why a chewable tablet format?",
+    question: "When will both products launch?",
     answer:
-      "Chewable tablets give you a pre-measured milligram dose without needing a shaker bottle or water after training or before bed.",
+      "Night Recovery Capsule and Active Recovery are currently in pre-launch preparation and marked Coming soon. Reach out on the Contact page for launch updates.",
   },
 ] as const;
 
 export const scienceCards = [
   {
-    number: "01",
+    id: "tart-cherry",
+    dose: "100 to 200 mg per tablet",
     title: "Tart Cherry Extract",
-    copy: "100 mg per tab in Night Recovery and 200 mg per tablet in Active Recovery.",
-    metric: "100–200 mg",
-    label: "tart cherry extract / tab",
-    tone: "mint",
+    copy: "Imported polyphenol fruit extract that helps ease post-training muscle stress.",
+    illustration: "/images/science/science-tart-cherry.jpg",
+    alt: "Monochrome botanical ink illustration of tart cherries",
+    whereItWorks: "Muscle recovery pathways",
+    whatYouFeel: "Less lingering soreness after demanding training days.",
   },
   {
-    number: "02",
-    title: "Magnesium Bisglycinate 22%",
-    copy: "150 mg of Magnesium Bisglycinate 22% per chewable tab in Night Recovery Capsule.",
-    metric: "150 mg",
-    label: "Mg bisglycinate 22% / tab",
-    tone: "lilac",
-  },
-  {
-    number: "03",
-    title: "KSM-66 + L-Theanine",
-    copy: "100 mg KSM-66 Ashwagandha Extract (5% Withanolides) paired with 50 mg L-Theanine in Night Recovery.",
-    metric: "100 + 50 mg",
-    label: "KSM-66 & L-Theanine / tab",
-    tone: "peach",
-  },
-  {
-    number: "04",
-    title: "L-Glutamine",
-    copy: "200 mg L-Glutamine paired with 200 mg Tart Cherry Extract in every Active Recovery chewable tablet.",
-    metric: "200 mg",
-    label: "L-Glutamine / tablet",
-    tone: "sky",
-  },
-  {
-    number: "05",
-    title: "C, Zinc Citrate & P-5-P",
-    copy: "40 mg Vitamin C (Ascorbic Acid), 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (Pyridoxal-5-Phosphate) in Active Recovery.",
-    metric: "40 / 10 / 2 mg",
-    label: "Vit C, Zinc & B6 (P-5-P)",
-    tone: "sand",
-  },
-] as const;
-
-export const magnesiumForms = [
-  {
-    id: "magnesium-bisglycinate",
-    name: "Magnesium Bisglycinate 22%",
-    short: "Mg Bisglycinate",
-    amount: "150 mg",
-    role: "Night Recovery · 150 mg/Tab",
-    copy: "Chelated Magnesium Bisglycinate declared at 22% standardisation in Night Recovery Capsule, paired with 100 mg Tart Cherry Extract.",
+    id: "mg-bisglycinate",
+    dose: "150 mg per tablet (22%)",
+    title: "Magnesium Bisglycinate",
+    copy: "Gentle chelated magnesium that supports relaxed muscles and calm nerves without stomach upset.",
+    illustration: "/images/science/science-magnesium.jpg",
+    alt: "Monochrome ink illustration of chelated magnesium and muscle fiber",
+    whereItWorks: "Nerves and muscle relaxation",
+    whatYouFeel: "Muscles that unwind smoothly at night, easy on digestion.",
   },
   {
     id: "ksm66-theanine",
-    name: "KSM-66 Ashwagandha & L-Theanine",
-    short: "KSM-66 + Theanine",
-    amount: "100 + 50 mg",
-    role: "Night Recovery · 5% Withanolides",
-    copy: "100 mg KSM-66 Ashwagandha Extract standardised to 5% Withanolides alongside 50 mg L-Theanine per Night Recovery chewable tablet.",
+    dose: "100 mg KSM-66 + 50 mg L-Theanine",
+    title: "KSM-66 and L-Theanine",
+    copy: "Quiets evening stress and prepares your mind for rest without melatonin grogginess.",
+    illustration: "/images/science/science-calm-brain.jpg",
+    alt: "Monochrome anatomical ink illustration of a brain with calm waves",
+    whereItWorks: "Stress response and evening calm",
+    whatYouFeel: "A quieter head before sleep with clear mornings.",
   },
   {
-    id: "tart-cherry-glutamine",
-    name: "Tart Cherry & L-Glutamine",
-    short: "Active Recovery Core",
-    amount: "200 + 200 mg",
-    role: "Active Recovery · 200 mg each/Tablet",
-    copy: "200 mg Tart Cherry Extract (Generic) and 200 mg L-Glutamine per Active Recovery chewable tablet, plus 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (P-5-P).",
+    id: "l-glutamine-cofactors",
+    dose: "200 mg L-Glutamine + C, Zinc, B6",
+    title: "L-Glutamine and active micronutrients",
+    copy: "Supports tissue repair, gut resilience, and daily recovery with Vitamin C, Zinc Citrate, and B6 (P-5-P).",
+    illustration: "/images/science/science-cell-repair.jpg",
+    alt: "Monochrome scientific ink illustration of cellular mitochondrion and repair rings",
+    whereItWorks: "Post-session cellular and immune repair",
+    whatYouFeel: "Steadier day-to-day readiness across heavy training weeks.",
   },
 ] as const;
+
+export const magnesiumForms = scienceCards;
 
 export const policyContent = {
   shipping: {
@@ -158,15 +132,15 @@ export const policyContent = {
     sections: [
       {
         heading: "Service area",
-        body: "Delivery coverage and pincode availability are confirmed at checkout.",
+        body: "Delivery coverage and pincode availability will be confirmed at launch.",
       },
       {
         heading: "Delivery options",
-        body: "Available delivery methods and rates are calculated at checkout.",
+        body: "Available delivery methods will be shown at checkout once live.",
       },
       {
         heading: "Order cut-offs",
-        body: "Processing times and delivery estimates are shown at checkout.",
+        body: "Processing times and delivery estimates will be confirmed at launch.",
       },
     ],
   },
@@ -176,7 +150,7 @@ export const policyContent = {
     sections: [
       {
         heading: "Change of mind",
-        body: "Sealed, unused packs from a first order can be returned within 30 days of delivery for a refund of the product price. Return carriage is paid by the customer.",
+        body: "Sealed, unused glass bottles from a first order can be returned within 30 days of delivery.",
       },
       {
         heading: "Damaged or incorrect items",
@@ -184,7 +158,7 @@ export const policyContent = {
       },
       {
         heading: "Refunds",
-        body: "Approved refunds are issued to the original payment method. Delivery charges are refunded only when the return is due to damage or an incorrect item.",
+        body: "Approved refunds are issued to the original payment method.",
       },
     ],
   },
@@ -194,25 +168,25 @@ export const policyContent = {
     sections: [
       {
         heading: "Information we collect",
-        body: "We collect contact details, order information, delivery addresses, marketing preferences and analytics data.",
+        body: "We collect contact details, launch enquiry preferences and basic site analytics.",
       },
       {
         heading: "How we use information",
-        body: "We use this information to fulfil orders, provide support, process payments, send marketing with consent and improve the service.",
+        body: "We use this information to respond to enquiries, share launch updates with consent and improve the site.",
       },
       {
         heading: "Your choices",
-        body: "Contact us to access, correct, export or delete your information, or to withdraw marketing consent.",
+        body: "Contact us to access, correct, export or delete your information, or to withdraw consent.",
       },
     ],
   },
   terms: {
     title: "Terms of service",
-    intro: "Terms that apply to purchases from Oren.",
+    intro: "Terms that apply to Oren.",
     sections: [
       {
-        heading: "Orders and pricing",
-        body: "Prices are shown in INR and include applicable taxes based on final HSN classification. Orders are accepted when confirmed.",
+        heading: "Pre-launch showcase",
+        body: "Products shown on this site are in pre-launch preparation and marked Coming soon.",
       },
       {
         heading: "Products and claims",

@@ -19,7 +19,7 @@ export function ProductArt({
 
   return (
     <div
-      className={`group/art relative isolate aspect-[4/5] overflow-hidden bg-[var(--color-mist)] ${className}`}
+      className={`relative isolate aspect-square overflow-hidden bg-[var(--color-mist)] ${className}`}
       data-priority={priority}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -27,9 +27,12 @@ export function ProductArt({
         src={primarySrc}
         alt={mediaItem?.alt ?? product.title}
         loading={priority ? "eager" : "lazy"}
-        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover/art:scale-105"
+        className="h-full w-full object-cover"
       />
-      <div className="absolute inset-x-0 top-0 h-1 bg-[var(--color-signal)]" />
+      <div
+        className="absolute inset-x-0 top-0 h-1"
+        style={{ backgroundColor: product.accentHex }}
+      />
     </div>
   );
 }

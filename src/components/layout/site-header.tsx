@@ -4,13 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { navigation, siteConfig } from "@/data/site";
-import { useCart } from "@/components/cart/cart-provider";
-import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
+import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/primitives";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { count, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -89,10 +87,10 @@ export function SiteHeader() {
     <>
       <header className="fixed inset-x-0 top-0 z-[90]">
         <Container>
-          <div className="mt-3 flex h-16 items-center justify-between rounded-[6px] border border-white/25 bg-[var(--color-ink)]/85 px-4 text-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl md:mt-4 md:h-[72px] md:px-6">
+          <div className="mt-3 flex h-16 items-center justify-between border border-[var(--color-line)] bg-white/95 px-4 text-[var(--color-ink)] backdrop-blur-md md:mt-4 md:h-[68px] md:px-6">
             <Link
               href="/"
-              className="text-2xl font-bold tracking-[0.16em] md:text-3xl"
+              className="text-xl font-bold tracking-[0.18em] md:text-2xl"
               aria-label={`${siteConfig.name} home`}
             >
               OREN
@@ -106,10 +104,10 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-2 after:left-0 after:h-px after:bg-white after:transition-all after:duration-300 ${
+                    className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-2 after:left-0 after:h-px after:bg-[var(--color-ink)] after:transition-all after:duration-300 ${
                       active
-                        ? "text-white after:w-full"
-                        : "text-white/75 after:w-0 hover:text-white hover:after:w-full"
+                        ? "text-[var(--color-ink)] after:w-full"
+                        : "text-[var(--color-graphite)] after:w-0 hover:text-[var(--color-ink)] hover:after:w-full"
                     }`}
                   >
                     {item.label}
@@ -118,33 +116,27 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="flex items-center gap-1 md:gap-3">
+            <div className="flex items-center gap-2 md:gap-3">
               <button
                 ref={searchButtonRef}
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+                className="flex h-10 w-10 items-center justify-center transition-colors hover:bg-[var(--color-mist)]"
                 aria-label="Search products"
               >
-                <SearchIcon />
+                <SearchIcon size={18} />
               </button>
-              <button
-                type="button"
-                onClick={openCart}
-                className="relative flex h-11 items-center gap-2 rounded-full px-2 transition-colors hover:bg-white/10 md:px-3"
-                aria-label={`Open cart with ${count} items`}
+              <Link
+                href="/pages/contact"
+                className="button-shape hidden h-10 items-center justify-center bg-[var(--color-ink)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-signal)] sm:inline-flex"
               >
-                <BagIcon />
-                <span className="hidden text-sm font-medium sm:inline">Cart</span>
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full border border-[var(--color-line)] bg-white px-1 text-[10px] font-semibold text-[var(--color-ink)]">
-                  {count}
-                </span>
-              </button>
+                Contact
+              </Link>
               <button
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setMenuOpen((value) => !value)}
-                className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10 md:hidden"
+                className="flex h-10 w-10 items-center justify-center transition-colors hover:bg-[var(--color-mist)] md:hidden"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

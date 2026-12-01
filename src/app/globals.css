@@ -76,7 +76,7 @@ summary:focus-visible {
 }
 
 .button-shape {
-  border-radius: 3px;
+  border-radius: 0px;
 }
 
 .button-shape:focus-visible {

@@ -3,7 +3,7 @@ import { PlusIcon } from "@/components/ui/icons";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 
 export function FaqSection({
-  title = "Questions, answered.",
+  title = "Common questions.",
   items = faqs,
   id = "faq",
 }: {
@@ -17,7 +17,7 @@ export function FaqSection({
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <SectionHeading
             title={title}
-            copy="The details behind the daily system, from formula choice to delivery."
+            copy="Short answers on ingredients, format, and launch status."
           />
           <div className="border-t border-[var(--color-line)]">
             {items.map((item, index) => (

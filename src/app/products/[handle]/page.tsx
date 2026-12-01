@@ -5,16 +5,20 @@ import { AddToCart } from "@/components/product/add-to-cart";
 import { MagnesiumTabs } from "@/components/home/magnesium-tabs";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductCard } from "@/components/product/product-card";
-import { ReelsSection } from "@/components/home/reels-section";
 import { StickyProductBar } from "@/components/product/sticky-product-bar";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Badge, ButtonLink, Container, SectionHeading } from "@/components/ui/primitives";
-import { ArrowIcon, CheckIcon, PlayIcon } from "@/components/ui/icons";
+import { ButtonLink, Container, SectionHeading } from "@/components/ui/primitives";
 import {
-  getProduct,
-  products,
-} from "@/data/products";
+  ArrowIcon,
+  BottleIcon,
+  CherryIcon,
+  FlaskIcon,
+  MoonIcon,
+  ShieldCheckIcon,
+  BoltIcon,
+} from "@/components/ui/icons";
+import { getProduct, products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 
 type PageProps = { params: Promise<{ handle: string }> };
@@ -43,6 +47,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+const pdpBenefits = [
+  { label: "Imported Tart Cherry", Icon: CherryIcon },
+  { label: "Zero melatonin", Icon: MoonIcon },
+  { label: "Full milligram label", Icon: ShieldCheckIcon },
+  { label: "Chewable tablets", Icon: BoltIcon },
+  { label: "Glass bottle", Icon: BottleIcon },
+  { label: "Batch lab tested", Icon: FlaskIcon },
+];
+
 export default async function ProductPage({ params }: PageProps) {
   const { handle } = await params;
   const product = getProduct(handle);
@@ -64,7 +77,7 @@ export default async function ProductPage({ params }: PageProps) {
     "@id": `${siteConfig.url}/products/${product.handle}#product`,
     name: product.title,
     description: product.description,
-    image: [`${siteConfig.url}/og-image.svg`],
+    image: [`${siteConfig.url}${product.image}`],
     sku: product.id,
     brand: { "@type": "Brand", name: siteConfig.name },
   };
@@ -111,37 +124,51 @@ export default async function ProductPage({ params }: PageProps) {
             <ProductGallery product={product} />
 
             <div>
-              <h1 className="text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.06em] md:text-6xl">
+              <h1 className="text-balance text-4xl font-bold leading-[1.02] tracking-[-0.045em] md:text-6xl">
                 {product.title}
               </h1>
               <p className="mt-4 text-lg text-[var(--color-graphite)]">
                 {product.subtitle}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center rounded-[3px] bg-[var(--color-signal)] px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.1em] text-white">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <span
+                  className="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white"
+                  style={{ backgroundColor: product.accentHex }}
+                >
                   Coming soon
                 </span>
-                <span className="font-mono text-xs text-[var(--color-graphite)]">
-                  {product.servings} chewable tablets
+                <span className="text-sm text-[var(--color-graphite)]">
+                  {product.servings} chewable tablets in a glass bottle
                 </span>
               </div>
-              <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--color-graphite)] md:text-base md:leading-7">
+
+              <div className="mt-6 border border-[var(--color-line)] bg-[var(--color-mist)] px-4 py-3.5">
+                <p className="text-xs font-semibold text-[var(--color-graphite)]">
+                  Inside each tablet
+                </p>
+                <p className="mt-1 text-sm font-medium text-[var(--color-ink)]">
+                  {product.oneLineLabel}
+                </p>
+              </div>
+
+              <p className="mt-5 max-w-xl text-sm leading-6 text-[var(--color-graphite)] md:text-base md:leading-7">
                 {product.longDescription}
               </p>
-              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {product.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="flex items-start gap-2 text-sm text-[var(--color-graphite)]"
+
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {pdpBenefits.map(({ label, Icon }) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-2.5 border border-[var(--color-line)] bg-white px-3 py-2.5"
                   >
-                    <CheckIcon
-                      size={15}
-                      className="mt-0.5 shrink-0 text-[var(--color-signal)]"
-                    />
-                    {highlight}
-                  </li>
+                    <Icon size={15} className="shrink-0 text-[var(--color-ink)]" />
+                    <span className="text-xs font-medium text-[var(--color-ink)]">
+                      {label}
+                    </span>
+                  </div>
                 ))}
-              </ul>
+              </div>
+
               <AddToCart product={product} />
             </div>
           </div>
@@ -154,25 +181,28 @@ export default async function ProductPage({ params }: PageProps) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-20">
             <div>
-              <h2 className="text-balance text-4xl font-semibold leading-[1.03] tracking-[-0.055em] md:text-6xl">
-                When to use it—and when you don&apos;t need it.
+              <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
+                When to use it, and when to skip it.
               </h2>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/75">
                 {product.whenToUse}
               </p>
-              <div className="mt-6 rounded-[4px] border border-white/15 bg-white/5 p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
-                  When you don&apos;t need this
+              <div className="mt-6 border border-white/15 bg-white/5 p-5">
+                <p className="text-xs font-semibold text-white/65">
+                  When you do not need this
                 </p>
-                <p className="mt-2 text-sm leading-6 text-white/80">
+                <p className="mt-2 text-sm leading-6 text-white/85">
                   {product.whenNotNeeded}
                 </p>
               </div>
-              <div className="mt-8 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-2">
                 {product.useCases.map((useCase) => (
-                  <Badge key={useCase} tone="dark">
+                  <span
+                    key={useCase}
+                    className="border border-white/20 px-3 py-1 text-xs text-white/85"
+                  >
                     {useCase}
-                  </Badge>
+                  </span>
                 ))}
               </div>
             </div>
@@ -180,30 +210,27 @@ export default async function ProductPage({ params }: PageProps) {
               {product.keyStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-[3px] border border-white/15 bg-white/5 p-6"
+                  className="border border-white/15 bg-white/5 p-6"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.12em] text-white/60">
-                    {stat.label}
-                  </p>
-                  <p className="mt-4 text-3xl font-semibold tracking-[-0.05em]">
+                  <p className="text-xs text-white/65">{stat.label}</p>
+                  <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
                     {stat.value}
                   </p>
                 </div>
               ))}
-              <div className="rounded-[3px] bg-[var(--color-signal)] p-6 text-white">
-                <p className="font-mono text-[10px] tracking-[0.12em] text-white">
-                  Tablets per pack
-                </p>
-                <p className="mt-4 text-3xl font-semibold tracking-[-0.05em]">
+              <div
+                className="p-6 text-white"
+                style={{ backgroundColor: product.accentHex }}
+              >
+                <p className="text-xs text-white/90">Tablets per bottle</p>
+                <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
                   {product.servings}
                 </p>
               </div>
-              <div className="rounded-[3px] border border-white/15 bg-white/5 p-6">
-                <p className="font-mono text-[10px] tracking-[0.12em] text-white/60">
-                  Format
-                </p>
-                <p className="mt-4 text-xl font-semibold tracking-[-0.03em]">
-                  {product.productType}
+              <div className="border border-white/15 bg-white/5 p-6">
+                <p className="text-xs text-white/65">Packaging</p>
+                <p className="mt-4 text-xl font-semibold tracking-[-0.02em]">
+                  {product.packaging}
                 </p>
               </div>
             </div>
@@ -214,17 +241,31 @@ export default async function ProductPage({ params }: PageProps) {
       <section className="bg-[var(--color-paper)] py-20 md:py-28">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <SectionHeading
-              title="What is inside."
-              copy={`Exact active ingredients declared in ${product.formulaTableUnit} for ${product.title} (${product.productType}).`}
-            />
             <div>
-              <div className="overflow-hidden rounded-[6px] border border-[var(--color-line)] bg-white">
+              <SectionHeading
+                title="What is inside."
+                copy={`Exact active ingredients declared in ${product.formulaTableUnit} for ${product.title}.`}
+              />
+              <div className="mt-8 border border-[var(--color-line)] bg-[var(--color-mist)] p-5">
+                <div className="flex items-center gap-2.5">
+                  <FlaskIcon size={16} className="text-[var(--color-ink)]" />
+                  <p className="text-xs font-semibold text-[var(--color-ink)]">
+                    Batch lab reports
+                  </p>
+                </div>
+                <p className="mt-2 text-xs leading-5 text-[var(--color-graphite)]">
+                  Independent accredited batch Certificates of Analysis (COA) will be published here for every commercial batch at launch.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div className="overflow-hidden border border-[var(--color-line)] bg-white">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[var(--color-line)] bg-[var(--color-mist)]">
                       <th className="p-4 font-semibold">Ingredients</th>
-                      <th className="p-4 text-right font-mono text-xs font-semibold">
+                      <th className="p-4 text-right text-xs font-semibold">
                         {product.formulaTableUnit}
                       </th>
                     </tr>
@@ -235,8 +276,13 @@ export default async function ProductPage({ params }: PageProps) {
                         key={row.name}
                         className="border-b border-[var(--color-line)] last:border-0"
                       >
-                        <td className="p-4 font-medium">{row.name}</td>
-                        <td className="p-4 text-right font-mono text-sm">
+                        <td className="p-4">
+                          <p className="font-medium text-[var(--color-ink)]">{row.name}</p>
+                          <p className="mt-0.5 text-xs text-[var(--color-graphite)]">
+                            {row.benefit}
+                          </p>
+                        </td>
+                        <td className="p-4 text-right font-semibold text-[var(--color-ink)]">
                           {row.amount}
                         </td>
                       </tr>
@@ -245,27 +291,39 @@ export default async function ProductPage({ params }: PageProps) {
                 </table>
               </div>
 
-              <div className="mt-6 border-t border-[var(--color-line)]">
-                <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-4 text-sm">
-                  <span className="text-[var(--color-graphite)]">Format</span>
-                  <span className="text-right font-medium">{product.productType}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-4 text-sm">
-                  <span className="text-[var(--color-graphite)]">Tablets per pack</span>
-                  <span className="text-right font-medium">
-                    {product.servings} chewable tablets ({product.servingWeight} / tablet)
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-4 text-sm">
-                  <span className="text-[var(--color-graphite)]">Availability</span>
-                  <span className="text-right font-medium">Coming soon</span>
-                </div>
-                <div className="py-5">
-                  <p className="text-xs leading-5 text-[var(--color-graphite)]">
-                    Pre-launch specification: final FSSAI category, RDA percentages, excipients, allergens, licence details and HSN tax rate will appear on the approved label at commercial release.
+              <details className="mt-6 border border-[var(--color-line)] bg-white">
+                <summary className="flex cursor-pointer items-center justify-between p-4 text-sm font-semibold text-[var(--color-ink)]">
+                  <span>Additional regulatory and packaging information</span>
+                  <span className="text-sm text-[var(--color-graphite)]">+</span>
+                </summary>
+                <div className="border-t border-[var(--color-line)] px-4 pb-4 text-sm">
+                  <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-3">
+                    <span className="text-[var(--color-graphite)]">Format</span>
+                    <span className="text-right font-medium">{product.productType}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-3">
+                    <span className="text-[var(--color-graphite)]">Packaging</span>
+                    <span className="text-right font-medium">{product.packaging}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-3">
+                    <span className="text-[var(--color-graphite)]">Count</span>
+                    <span className="text-right font-medium">
+                      {product.servings} chewable tablets ({product.servingWeight} per tablet)
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-3">
+                    <span className="text-[var(--color-graphite)]">Country of origin</span>
+                    <span className="text-right font-medium">India</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-line)] py-3">
+                    <span className="text-[var(--color-graphite)]">Melatonin</span>
+                    <span className="text-right font-medium">Zero melatonin</span>
+                  </div>
+                  <p className="pt-3 text-xs leading-5 text-[var(--color-graphite)]">
+                    Pre-launch specification: final FSSAI category, RDA percentages, excipients, allergens, licence details and HSN tax rate will appear on the approved glass-bottle label at commercial release.
                   </p>
                 </div>
-              </div>
+              </details>
             </div>
           </div>
         </Container>
@@ -273,16 +331,11 @@ export default async function ProductPage({ params }: PageProps) {
 
       <MagnesiumTabs />
 
-      <ReelsSection
-        title="In the daily routine."
-        copy="Post-session active recovery and evening wind-down."
-      />
-
-      <section className="bg-[var(--color-mist)] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Link
             href="/pages/about-us"
-            className="group grid overflow-hidden rounded-[6px] bg-[var(--color-ink)] text-white lg:grid-cols-[0.8fr_1.2fr]"
+            className="grid overflow-hidden border border-[var(--color-line)] bg-[var(--color-ink)] text-white lg:grid-cols-[0.8fr_1.2fr]"
           >
             <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden bg-[var(--color-ink)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -290,34 +343,31 @@ export default async function ProductPage({ params }: PageProps) {
                 src={product.hoverImage}
                 alt={product.title}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover opacity-90"
               />
-              <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-ink)]/90 text-white shadow-lg transition-transform duration-300 group-hover:scale-105">
-                <PlayIcon size={26} />
-              </span>
             </div>
             <div className="flex flex-col justify-between p-7 md:p-10">
               <div>
-                <h2 className="text-balance text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+                <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] md:text-5xl">
                   See how Oren formats each label.
                 </h2>
-                <p className="mt-4 max-w-lg text-sm leading-6 text-white/70">
-                  Declared mg per tablet, standardised extracts, and clear usage guidance.
+                <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">
+                  Imported Tart Cherry, zero melatonin, declared milligrams per tablet, and glass bottle packaging.
                 </p>
               </div>
-              <span className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white">
-                Explore the story <ArrowIcon size={16} />
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                Explore the story <ArrowIcon size={15} />
               </span>
             </div>
           </Link>
         </Container>
       </section>
 
-      <section className="bg-[var(--color-paper)] py-20 md:py-28">
+      <section className="bg-[var(--color-mist)] py-20 md:py-28">
         <Container>
-          <SectionHeading title="The full range." />
+          <SectionHeading title="Compare both formulas." />
           <div
-            className="mt-10 overflow-x-auto rounded-[6px] border border-[var(--color-line)] bg-white"
+            className="mt-10 overflow-x-auto border border-[var(--color-line)] bg-white"
             role="region"
             aria-label="Product comparison table"
             tabIndex={0}
@@ -327,7 +377,7 @@ export default async function ProductPage({ params }: PageProps) {
                 <tr className="border-b border-[var(--color-line)]">
                   <th className="p-5 font-semibold">Product</th>
                   <th className="p-5 font-semibold">Format</th>
-                  <th className="p-5 font-semibold">Key actives / tablet</th>
+                  <th className="p-5 font-semibold">Key actives per tablet</th>
                   <th className="p-5 font-semibold">Status</th>
                   <th className="p-5 font-semibold">Best for</th>
                 </tr>
@@ -341,9 +391,14 @@ export default async function ProductPage({ params }: PageProps) {
                     }`}
                   >
                     <td className="p-5 font-medium">{item.title}</td>
-                    <td className="p-5">{item.productType}</td>
+                    <td className="p-5">
+                      {item.productType}, {item.packaging.toLowerCase()}
+                    </td>
                     <td className="p-5">{item.keyDose}</td>
-                    <td className="p-5 font-mono text-xs font-semibold text-[var(--color-signal)]">
+                    <td
+                      className="p-5 text-xs font-semibold"
+                      style={{ color: item.accentHex }}
+                    >
                       Coming soon
                     </td>
                     <td className="p-5 text-[var(--color-graphite)]">
@@ -357,15 +412,15 @@ export default async function ProductPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="bg-[var(--color-mist)] py-20 md:py-28">
+      <section className="bg-[var(--color-paper)] py-20 md:py-28">
         <Container>
           <div className="flex items-end justify-between gap-6">
-            <SectionHeading title="Pairs well with." />
+            <SectionHeading title="The other half of the routine." />
             <ButtonLink href="/collections/all-products" variant="outline">
               Shop all
             </ButtonLink>
           </div>
-          <div className="mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+          <div className="mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
             {relatedProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

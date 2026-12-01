@@ -94,3 +94,58 @@ export function PlayIcon(props: IconProps) {
     </IconBase>
   );
 }
+
+export function CherryIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 4c2.5 0 4.5-1.5 6.5-2.5-1 3-2.5 5-5.5 5.5" />
+      <path d="M12 4c-1.5 4.5-4 8-5.5 11" />
+      <path d="M12 4c1.5 4.5 3.5 8 5 11" />
+      <circle cx="6.5" cy="17.5" r="3.5" />
+      <circle cx="17" cy="18" r="3.5" />
+    </IconBase>
+  );
+}
+
+export function BottleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M9 3h6v3l2 2.5V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8.5L9 6V3Z" />
+      <path d="M7 12h10" />
+    </IconBase>
+  );
+}
+
+export function FlaskIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
+      <path d="M7.5 15h9" />
+    </IconBase>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+    </IconBase>
+  );
+}
+
+export function ShieldCheckIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3 4.5 6v6c0 4.5 3.2 8.2 7.5 9 4.3-.8 7.5-4.5 7.5-9V6L12 3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </IconBase>
+  );
+}
+
+export function BoltIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M13 3 5 14h6l-1 7 9-11h-6V3Z" />
+    </IconBase>
+  );
+}

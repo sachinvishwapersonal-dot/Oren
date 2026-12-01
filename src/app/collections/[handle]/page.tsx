@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { collections, getCollection, getProductsForCollection } from "@/data/products";
 import { ProductArt } from "@/components/product/product-art";
 import { ProductCard } from "@/components/product/product-card";
-import { ReelsSection } from "@/components/home/reels-section";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ButtonLink, Container } from "@/components/ui/primitives";
@@ -71,7 +70,7 @@ export default async function CollectionPage({ params }: PageProps) {
               <h1 className="text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.06em] md:text-7xl">{collection.title}</h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/60">{collection.description}</p>
             </div>
-            {featured ? <ProductArt product={featured} className="rounded-[6px]" /> : null}
+            {featured ? <ProductArt product={featured} /> : null}
           </div>
         </Container>
       </section>
@@ -119,10 +118,6 @@ export default async function CollectionPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <ReelsSection
-        title="Training & product reels."
-        copy="See the formulas in daily training."
-      />
       <TrustStrip />
     </main>
   );

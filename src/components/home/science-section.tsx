@@ -1,35 +1,40 @@
 import { scienceCards } from "@/data/site";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 
-const toneClasses = {
-  mint: "bg-[var(--color-paper)] border border-[var(--color-line)]",
-  lilac: "bg-[var(--color-paper)] border border-[var(--color-line)]",
-  peach: "bg-[var(--color-paper)] border border-[var(--color-line)]",
-  sky: "bg-[var(--color-paper)] border border-[var(--color-line)]",
-  sand: "bg-[var(--color-paper)] border border-[var(--color-line)]",
-};
-
 export function ScienceSection() {
   return (
     <section id="science" className="bg-[var(--color-paper)] py-20 md:py-28">
       <Container>
         <SectionHeading
-          title="Built around what matters."
-          copy="A clear look at the extracts, amino acids, minerals and active vitamins in every chewable tablet."
+          title="The science behind both bottles."
+          copy="Simple explanations of what each active ingredient does for stress and recovery."
         />
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {scienceCards.map((card) => (
-            <article key={card.number} className="flex min-h-[310px] flex-col justify-between rounded-[3px] bg-[var(--color-mist)] p-5">
-              <div className={`flex aspect-[4/3] items-center justify-center rounded-[3px] ${toneClasses[card.tone as keyof typeof toneClasses]}`}>
-                <div className="text-center text-[var(--color-ink)]">
-                  <p className="text-4xl font-semibold tracking-[-0.06em]">{card.metric}</p>
-                  <p className="mt-2 text-[11px] opacity-75">{card.label}</p>
+            <article
+              key={card.id}
+              className="flex flex-col justify-between border border-[var(--color-line)] bg-white p-6"
+            >
+              <div>
+                <div className="flex aspect-square items-center justify-center bg-white p-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.illustration}
+                    alt={card.alt}
+                    loading="lazy"
+                    className="h-full max-h-44 w-full object-contain mix-blend-multiply"
+                  />
                 </div>
+                <p className="mt-4 text-xs font-semibold text-[var(--color-signal)]">
+                  {card.dose}
+                </p>
+                <h3 className="mt-2 text-xl font-bold leading-snug tracking-[-0.03em] text-[var(--color-ink)]">
+                  {card.title}
+                </h3>
               </div>
-              <div className="pt-6">
-                <h3 className="text-lg font-semibold tracking-[-0.025em] text-[var(--color-ink)]">{card.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[var(--color-graphite)]">{card.copy}</p>
-              </div>
+              <p className="mt-3 text-sm leading-6 text-[var(--color-graphite)]">
+                {card.copy}
+              </p>
             </article>
           ))}
         </div>

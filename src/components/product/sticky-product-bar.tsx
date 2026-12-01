@@ -21,34 +21,32 @@ export function StickyProductBar({ product }: { product: Product }) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[var(--color-line)] bg-white/95 py-3 shadow-[0_-8px_24px_rgba(15,30,32,0.08)] backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[var(--color-line)] bg-white/95 py-3 backdrop-blur-md"
       role="region"
       aria-label={`Launch status bar for ${product.title}`}
     >
       <Container>
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <p className="truncate text-sm font-bold text-[var(--color-ink)] md:text-base">
-                {product.title}
-              </p>
-              <span className="hidden rounded-full bg-[var(--color-mist)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-graphite)] sm:inline-block">
-                {product.servings} chewable tablets · Coming soon
-              </span>
-            </div>
+            <p className="truncate text-sm font-bold text-[var(--color-ink)] md:text-base">
+              {product.title}
+            </p>
             <p className="truncate text-xs text-[var(--color-graphite)]">
-              {product.subtitle}
+              {product.servings} chewable tablets in a glass bottle
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <span className="hidden font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-signal)] sm:inline">
+          <div className="flex shrink-0 items-center gap-4">
+            <span
+              className="hidden text-xs font-semibold sm:inline"
+              style={{ color: product.accentHex }}
+            >
               Coming soon
             </span>
             <Link
               href="/pages/contact"
-              className="button-shape flex h-11 items-center justify-center bg-[var(--color-signal)] px-5 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--color-ink)]"
+              className="flex h-11 items-center justify-center bg-[var(--color-ink)] px-5 text-sm font-semibold text-white transition-colors hover:opacity-90"
             >
-              Notify me
+              Contact us
             </Link>
           </div>
         </div>

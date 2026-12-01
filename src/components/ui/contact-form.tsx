@@ -50,7 +50,7 @@ export function ContactForm() {
       data-netlify="true"
       netlify-honeypot="bot-field"
       onSubmit={submit}
-      className="rounded-[6px] border border-[var(--color-line)] bg-white p-6 md:p-8"
+      className="border border-[var(--color-line)] bg-white p-6 md:p-8"
     >
       <input type="hidden" name="form-name" value="contact" />
       <p className="hidden">
@@ -62,25 +62,25 @@ export function ContactForm() {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
-          <input id="contact-name" name="name" required autoComplete="name" className="mt-2 h-12 w-full rounded-[3px] border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]" />
+          <input id="contact-name" name="name" required autoComplete="name" className="mt-2 h-12 w-full border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]" />
         </div>
         <div>
           <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
-          <input id="contact-email" name="email" type="email" required autoComplete="email" className="mt-2 h-12 w-full rounded-[3px] border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]" />
+          <input id="contact-email" name="email" type="email" required autoComplete="email" className="mt-2 h-12 w-full border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]" />
         </div>
       </div>
       <div className="mt-5">
         <label htmlFor="contact-topic" className="text-sm font-medium">Topic</label>
-        <select id="contact-topic" name="topic" className="mt-2 h-12 w-full rounded-[3px] border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]">
-          <option>Product question</option><option>Order support</option><option>Something else</option>
+        <select id="contact-topic" name="topic" className="mt-2 h-12 w-full border border-[var(--color-line)] bg-[var(--color-paper)] px-4 text-sm outline-none focus:border-[var(--color-ink)]">
+          <option>Product question</option><option>Launch updates</option><option>Something else</option>
         </select>
       </div>
       <div className="mt-5">
         <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
-        <textarea id="contact-message" name="message" required rows={5} className="mt-2 w-full rounded-[3px] border border-[var(--color-line)] bg-[var(--color-paper)] p-4 text-sm outline-none focus:border-[var(--color-ink)]" />
+        <textarea id="contact-message" name="message" required rows={5} className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-paper)] p-4 text-sm outline-none focus:border-[var(--color-ink)]" />
       </div>
       {status === "error" ? <p className="mt-4 text-sm text-[var(--color-signal)]">Complete the required fields and try again.</p> : null}
-      <button type="submit" disabled={status === "submitting"} className="button-shape mt-6 h-12 w-full bg-[var(--color-signal)] text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--color-ink)] disabled:opacity-60">
+      <button type="submit" disabled={status === "submitting"} className="button-shape mt-6 h-12 w-full bg-[var(--color-ink)] text-sm font-semibold text-white transition-colors hover:bg-[var(--color-signal)] disabled:opacity-60">
         {status === "submitting" ? "Sending..." : "Send message"}
       </button>
     </form>

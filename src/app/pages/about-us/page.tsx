@@ -39,15 +39,13 @@ export default function AboutPage() {
               <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
                 Recovery you can check.
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-white/60">
-                Oren makes chewable recovery tablets with clear milligram disclosures, standardised extracts, and honest guidance on when to use them—and when not to.
+              <p className="mt-6 max-w-xl text-base leading-7 text-white/70">
+                Oren makes chewable recovery tablets in glass bottles with clear milligram disclosures, standardised extracts, and honest guidance on when to use them.
               </p>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-mist)] text-[var(--color-ink)]">
-              <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border border-[var(--color-ink)]/15" />
-              <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full border border-[var(--color-ink)]/15" />
+            <div className="relative aspect-[4/3] overflow-hidden border border-white/15 bg-[var(--color-mist)] text-[var(--color-ink)]">
               <div className="relative flex h-full flex-col justify-between p-7 md:p-10">
-                <p className="text-7xl font-semibold tracking-[-0.09em] md:text-9xl">OREN</p>
+                <p className="text-7xl font-semibold tracking-[-0.08em] md:text-9xl">OREN</p>
               </div>
             </div>
           </div>
@@ -78,21 +76,18 @@ export default function AboutPage() {
       <section className="bg-[var(--color-mist)] py-20 md:py-28">
         <Container>
           <SectionHeading title="Four brand pillars." />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[6px] bg-[var(--color-line)] md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Know what's inside", "Every active ingredient shown in the elemental amount that matters, with no proprietary blends."],
-              ["Know when to use it", "Clear use occasions on every page alongside honest 'when you don't need this' guidance."],
-              ["Check the batch", "Independent lab certificates tied directly to the batch number on the pack at launch."],
-              ["Chewable format", "Pre-measured chewable tablets designed for post-training and evening recovery without mixing powders."],
-            ].map(([title, copy], index) => (
-              <article key={title} className="bg-[var(--color-paper)] p-6 md:p-8">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--color-signal)]">
-                  0{index + 1}
-                </p>
-                <h2 className="mt-10 text-2xl font-semibold tracking-[-0.035em]">
+              ["Imported Tart Cherry", "Present at 100 mg per tab in Night Recovery and 200 mg per tablet in Active Recovery."],
+              ["All-in-one recovery blends", "Complete daily and evening formulas rather than basic single-ingredient powders."],
+              ["Zero melatonin, clean labels", "Every milligram and extract standardisation declared on the front with zero hidden blends."],
+              ["Chewable glass bottles", "Glass bottles designed for your bedside table and gym bag without needing a shaker."],
+            ].map(([title, copy]) => (
+              <article key={title} className="border-t border-[var(--color-ink)] pt-6">
+                <h2 className="text-xl font-semibold tracking-[-0.025em]">
                   {title}
                 </h2>
-                <p className="mt-4 text-sm leading-6 text-[var(--color-graphite)]">
+                <p className="mt-3 text-sm leading-6 text-[var(--color-graphite)]">
                   {copy}
                 </p>
               </article>
@@ -111,7 +106,7 @@ export default function AboutPage() {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="rounded-[6px] border border-[var(--color-line)] bg-white p-7"
+                className="border border-[var(--color-line)] bg-white p-7"
               >
                 <p className="text-5xl font-semibold tracking-[-0.065em]">{value}</p>
                 <p className="mt-4 text-sm text-[var(--color-graphite)]">{label}</p>

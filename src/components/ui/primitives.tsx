@@ -37,7 +37,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`button-shape inline-flex min-h-12 items-center justify-center px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] transition-[background-color,color,border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-px ${variants[variant]} ${className}`}
+      className={`button-shape inline-flex min-h-12 items-center justify-center px-6 py-3 text-sm font-semibold transition-colors duration-200 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}
