@@ -17,14 +17,14 @@ const cardMeta: Record<
     primaryTag: "Tart Cherry",
     primaryTagBg: "var(--color-accent-night)",
     secondaryTag: "Zero Melatonin",
-    functionTitle: "Evening Wind-Down",
+    functionTitle: "Evening wind-down",
     chips: ["100mg Tart Cherry", "150mg Magnesium", "100mg KSM-66"],
   },
   "active-recovery": {
     primaryTag: "Tart Cherry",
     primaryTagBg: "var(--color-ink)",
     secondaryTag: "Post-Training",
-    functionTitle: "Muscle & Daily Repair",
+    functionTitle: "Post-training repair",
     chips: ["200mg Tart Cherry", "200mg L-Glutamine", "40mg Vit C + Zinc"],
   },
 };

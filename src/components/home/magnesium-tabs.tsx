@@ -68,7 +68,7 @@ export function MagnesiumTabs() {
 
             <div>
               <p className="m-0 text-[13px] font-light text-graphite">
-                Pick an ingredient to see what it does and where it works.
+                Pick an ingredient
               </p>
 
               <div

@@ -58,7 +58,7 @@ export default function HomePage() {
               Two formulas. One routine.
             </h2>
             <p className="mt-3 max-w-[40ch] text-[17px] font-light leading-[1.32] text-ink md:text-[20px]">
-              One chewable for the evening, one for after training. Both in glass bottles, both fully labelled.
+              One for the evening, one for after training.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">

@@ -66,7 +66,7 @@ export const products: Product[] = [
     id: "night-recovery",
     handle: "night-recovery",
     title: "Night Recovery Capsule",
-    subtitle: "Chewable tablets for evening wind-down and overnight recovery.",
+    subtitle: "Chewable tablets for the evening.",
     oneLineLabel:
       "100 mg Tart Cherry, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5%), and 50 mg L-Theanine. Zero melatonin.",
     whenToUseTag: "Bedside evening routine",
@@ -120,34 +120,34 @@ export const products: Product[] = [
       {
         name: "Tart Cherry Extract (Generic)",
         amount: "100 mg",
-        benefit: "Imported fruit extract to help ease post-training muscle stress.",
+        benefit: "Imported fruit extract, rich in polyphenols",
       },
       {
         name: "Magnesium Bisglycinate 22%",
         amount: "150 mg",
-        benefit: "Gentle chelated magnesium for calm muscles and nerves.",
+        benefit: "Chelated magnesium, bisglycinate form",
       },
       {
         name: "KSM-66 Ashwagandha Extract (5% Withanolides)",
         amount: "100 mg",
-        benefit: "Standardised root extract for evening stress recovery.",
+        benefit: "Standardised root extract, 5% withanolides",
       },
       {
         name: "L-Theanine",
         amount: "50 mg",
-        benefit: "Supports quiet evening calm without melatonin grogginess.",
+        benefit: "Amino acid, taken in the evening",
       },
     ],
     flavour: "Tart Cherry",
     useCases: ["Bedside routine", "Zero melatonin", "Overnight recovery"],
     whenToUse:
-      "Chew one tablet in the evening after demanding training days to support calm wind-down, stress recovery, and overnight rest without melatonin.",
+      "One tablet in the evening, after hard training days.",
     whenNotNeeded:
-      "If your sleep schedule, evening nutrition, and training load are already light, consistent sleep habits come first.",
+      "If training is light and sleep is steady, good sleep habits come first.",
     description:
-      "Chewable tablet in a glass bottle with 100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides), and 50 mg L-Theanine.",
+      "100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides) and 50 mg L-Theanine per tablet.",
     longDescription:
-      "An evening chewable tablet in a glass bottle pairing imported Tart Cherry Extract, chelated Magnesium Bisglycinate 22%, KSM-66 Ashwagandha, and L-Theanine. Zero melatonin and zero proprietary blends.",
+      "An evening chewable with tart cherry, magnesium, KSM-66 and L-Theanine. No melatonin, no blends.",
     highlights: [
       "100 mg Tart Cherry Extract",
       "150 mg Magnesium Bisglycinate 22%",
@@ -167,7 +167,7 @@ export const products: Product[] = [
     id: "active-recovery",
     handle: "active-recovery",
     title: "Active Recovery",
-    subtitle: "Chewable tablets for post-session muscle and micronutrient support.",
+    subtitle: "Chewable tablets for after training.",
     oneLineLabel:
       "200 mg Tart Cherry, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc Citrate, and 2 mg Vitamin B6 (P-5-P).",
     whenToUseTag: "Gym bag post-training routine",
@@ -221,44 +221,44 @@ export const products: Product[] = [
       {
         name: "Tart Cherry Extract (Generic)",
         amount: "200 mg",
-        benefit: "Imported fruit extract for post-session recovery.",
+        benefit: "Imported fruit extract, rich in polyphenols",
       },
       {
         name: "L-Glutamine",
         amount: "200 mg",
-        benefit: "Supports muscle tissue repair and gut resilience.",
+        benefit: "Amino acid",
       },
       {
         name: "Vitamin C (Ascorbic Acid)",
         amount: "40 mg",
-        benefit: "Antioxidant support for immune and tissue recovery.",
+        benefit: "Ascorbic acid",
       },
       {
         name: "Zinc (as Zinc Citrate)",
         amount: "10 mg",
-        benefit: "Bioavailable zinc citrate for daily recovery pathways.",
+        benefit: "Zinc in citrate form",
       },
       {
         name: "Vitamin B6 (Pyridoxal-5-Phosphate)",
         amount: "2 mg",
-        benefit: "Active coenzyme B6 (P-5-P) for protein metabolism.",
+        benefit: "Active form of vitamin B6",
       },
     ],
     flavour: "Tart Cherry",
     useCases: ["Gym bag carry", "Post-training recovery", "Active micronutrients"],
     whenToUse:
-      "Chew after training sessions or during dense training weeks for measured Tart Cherry Extract, L-Glutamine, Vitamin C, Zinc Citrate, and P-5-P with no shaker required.",
+      "One tablet after training, or through heavy training weeks.",
     whenNotNeeded:
-      "On rest weeks or light-activity days where whole meals already cover your daily vitamin C, zinc, and B6 needs, you can skip it.",
+      "On light days when meals already cover vitamin C, zinc and B6.",
     description:
-      "Chewable tablet in a glass bottle with 200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (P-5-P).",
+      "200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate) and 2 mg Vitamin B6 (P-5-P) per tablet.",
     longDescription:
-      "Five declared recovery ingredients in a single chewable tablet housed in a glass bottle: 200 mg imported Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc Citrate, and 2 mg active Vitamin B6 (P-5-P).",
+      "A post-training chewable with tart cherry, L-Glutamine, Vitamin C, Zinc and B6. No blends.",
     highlights: [
       "200 mg Tart Cherry Extract",
       "200 mg L-Glutamine per tablet",
       "40 mg Vitamin C, 10 mg Zinc Citrate, 2 mg P-5-P",
-      "No shaker or mixing required",
+      "Nothing to mix",
     ],
     ingredients: [
       "Tart Cherry Extract (Generic), 200 mg/Tablet",
@@ -278,7 +278,7 @@ export const collections: Collection[] = [
     title: "Night Recovery",
     eyebrow: "",
     description:
-      "100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides), and 50 mg L-Theanine per chewable tablet, in a glass bottle.",
+      "Four actives per chewable tablet. Zero melatonin.",
     products: ["night-recovery"],
     tone: "mint",
   },
@@ -287,7 +287,7 @@ export const collections: Collection[] = [
     title: "All products",
     eyebrow: "",
     description:
-      "Night Recovery Capsule and Active Recovery chewable tablets in glass bottles with exact milligram breakdowns per tablet.",
+      "Two chewable formulas. Every dose on the label.",
     products: ["night-recovery", "active-recovery"],
     tone: "sand",
   },
@@ -296,7 +296,7 @@ export const collections: Collection[] = [
     title: "Active Recovery",
     eyebrow: "",
     description:
-      "200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (P-5-P) per chewable tablet, in a glass bottle.",
+      "Five actives per chewable tablet, for after training.",
     products: ["active-recovery"],
     tone: "lilac",
   },
@@ -325,7 +325,7 @@ export const exploreSystemRows: ExploreSystemRow[] = [
     title: "Night Recovery Capsule",
     eyebrow: "EVENING FORMULA",
     summary:
-      "One chewable tablet in the evening for calm wind-down and overnight recovery, combining tart cherry, chelated magnesium, KSM-66, and L-theanine with zero melatonin.",
+      "For the evening, with zero melatonin.",
     stats: [
       { label: "Tart Cherry Extract", value: "100 mg" },
       { label: "Magnesium Bisglycinate 22%", value: "150 mg" },
@@ -334,9 +334,8 @@ export const exploreSystemRows: ExploreSystemRow[] = [
     ],
     whenToUse: [
       "Evening wind-down",
-      "After heavy training days",
+      "After hard training",
       "Bedside routine",
-      "Melatonin-free nights",
     ],
     dosageUnit: "Mg/Tab",
     image: "/images/products/night-recovery-bottle-1024.webp",
@@ -348,7 +347,7 @@ export const exploreSystemRows: ExploreSystemRow[] = [
     title: "Active Recovery",
     eyebrow: "POST-SESSION FORMULA",
     summary:
-      "One chewable tablet after training for post-session repair, combining tart cherry and L-glutamine with vitamin C, zinc, and active B6. No shaker or mixing required.",
+      "For after training, with nothing to mix.",
     stats: [
       { label: "Tart Cherry Extract", value: "200 mg" },
       { label: "L-Glutamine", value: "200 mg" },
@@ -357,10 +356,9 @@ export const exploreSystemRows: ExploreSystemRow[] = [
       { label: "Vitamin B6 (P-5-P)", value: "2 mg" },
     ],
     whenToUse: [
-      "After training sessions",
-      "Dense training weeks",
-      "Gym bag carry",
-      "No shaker needed",
+      "After training",
+      "Heavy training weeks",
+      "Gym bag",
     ],
     dosageUnit: "Mg/Tablet",
     image: "/images/products/active-recovery-bottle-1024.webp",

@@ -17,7 +17,7 @@ export function StoryFeature() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-[48ch] text-[14px] font-light leading-[1.55] text-graphite md:text-[15px]">
-            You track your training and sleep every day. Your recovery bottles should be just as clean, portable, and easy to check.
+            You track training and sleep. Recovery should be as easy to check.
           </p>
 
           <Link

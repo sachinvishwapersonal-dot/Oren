@@ -6,22 +6,22 @@ const cardMeta = [
   {
     kicker: "Muscle stress",
     doseShort: "100-200mg",
-    headline: "Polyphenol support after hard sessions.",
+    headline: "Polyphenols for hard sessions",
   },
   {
     kicker: "Muscle & nerve",
     doseShort: "150mg",
-    headline: "Gentle chelated magnesium for evening ease.",
+    headline: "Chelated magnesium for the evening",
   },
   {
     kicker: "Stress response",
     doseShort: "100 + 50mg",
-    headline: "Calm focus before sleep, without melatonin.",
+    headline: "Evening calm, no melatonin",
   },
   {
     kicker: "Cellular repair",
     doseShort: "4 actives",
-    headline: "Amino acid and active cofactor blend.",
+    headline: "Amino acid plus cofactors",
   },
 ];
 
@@ -35,7 +35,7 @@ export function ScienceSection() {
             Why each active is in there
           </h2>
           <p className="m-0 mt-2.5 text-[14px] font-light text-graphite md:text-[15px]">
-            Every ingredient is declared in milligrams, per tablet.
+            Declared in milligrams, per tablet
           </p>
         </div>
 

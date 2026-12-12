@@ -113,7 +113,7 @@ export default async function CollectionPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="rounded-[3px] border border-[var(--color-line)] bg-white p-10 text-center">
-              <h2 className="text-2xl font-light tracking-[-0.03em]">This collection is being prepared.</h2>
+              <h2 className="text-2xl font-light tracking-[-0.03em]">This collection is being prepared</h2>
               <p className="mt-3 text-sm text-[var(--color-graphite)]">See all products in the meantime.</p>
               <ButtonLink href="/collections/all-products" className="mt-6">Shop all products</ButtonLink>
             </div>

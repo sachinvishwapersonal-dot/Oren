@@ -62,7 +62,7 @@ export function FaqSection({
             href="/pages/contact"
             className="text-center text-[14px] font-light text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline md:text-[15px]"
           >
-            Still have a question? Contact the Oren team directly.
+            More questions? Contact us
           </Link>
         </div>
       </Container>

@@ -37,10 +37,10 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-7xl">
-                Recovery, with the numbers shown.
+                Recovery, with the numbers shown
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/70">
-                Oren makes chewable recovery tablets in glass bottles with clear milligram disclosures, standardised extracts, and honest guidance on when to use them.
+                Chewable recovery tablets in glass bottles, with every milligram on the label.
               </p>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden border border-white/15">
@@ -60,17 +60,17 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <SectionHeading
-              title="Why Oren exists."
+              title="Why Oren exists"
             />
             <div className="space-y-6 text-base leading-7 text-[var(--color-graphite)]">
               <p>
-                Indian supplement buyers face labels that are hard to trust, vague extract listings that obscure actual standardisation percentages, and promises bigger than ingredient science.
+                Many supplement labels hide the actual dose. Extract amounts are listed without standardisation percentages.
               </p>
               <p>
-                Oren is built around a narrower, verifiable standard: show the exact milligram dose and extract standardisation on the front, and explain when a product is worth taking (and when rest or food is enough).
+                Oren shows exact milligram doses and extract standardisation on the front. It also says when rest or food is enough.
               </p>
               <p>
-                Every final formula, label, and statement goes through Indian food-regulatory review and accredited batch testing before commercial release.
+                Every formula and label will go through FSSAI review and batch testing before launch.
               </p>
             </div>
           </div>
@@ -79,13 +79,13 @@ export default function AboutPage() {
 
       <section className="bg-[var(--color-mist)] py-20 md:py-28">
         <Container>
-          <SectionHeading title="Four brand pillars." />
+          <SectionHeading title="Four brand pillars" />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Imported Tart Cherry", "Present at 100 mg per tab in Night Recovery and 200 mg per tablet in Active Recovery."],
-              ["All-in-one recovery blends", "Complete daily and evening formulas rather than basic single-ingredient powders."],
-              ["Zero melatonin, clean labels", "Every milligram and extract standardisation declared on the front with zero hidden blends."],
-              ["Chewable glass bottles", "Glass bottles designed for your bedside table and gym bag without needing a shaker."],
+              ["Imported Tart Cherry", "100 mg per Night Recovery tablet, 200 mg per Active Recovery tablet."],
+              ["Several actives per tablet", "Four in Night Recovery, five in Active Recovery."],
+              ["Zero melatonin, clean labels", "No melatonin and no proprietary blends."],
+              ["Chewable glass bottles", "Glass bottles for bedside or gym bag, with no shaker needed."],
             ].map(([title, copy]) => (
               <article key={title} className="border-t border-[var(--color-ink)] pt-6">
                 <h2 className="text-xl font-medium tracking-[-0.02em]">
@@ -119,7 +119,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-[var(--color-line)] pt-10 md:flex-row md:items-center">
             <h2 className="max-w-2xl text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-4xl">
-              Both formulas, in glass bottles.
+              Both formulas, in glass bottles
             </h2>
             <Link
               href="/collections/all-products"

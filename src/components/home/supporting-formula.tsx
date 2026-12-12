@@ -50,7 +50,7 @@ export function SupportingFormula() {
             </h3>
 
             <p className="mt-2 max-w-[46ch] text-[15px] font-light leading-[1.5] text-graphite md:text-[16px]">
-              Post-session muscle repair and daily micronutrient support with 200 mg Tart Cherry and 200 mg L-Glutamine per tablet. No shaker or mixing needed.
+              Tart cherry and L-Glutamine for after training. Nothing to mix.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[12px] font-normal uppercase tracking-[0.06em]">

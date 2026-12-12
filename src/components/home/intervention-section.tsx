@@ -78,7 +78,7 @@ export function InterventionSection() {
           </div>
 
           <p className="m-0 mt-10 text-[13px] font-light text-graphite">
-            Every milligram declared per tablet. Zero proprietary blends.
+            Every milligram declared. No blends.
           </p>
 
           <div className="mt-5">

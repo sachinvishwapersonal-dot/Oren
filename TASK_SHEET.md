@@ -4,7 +4,7 @@
 >
 > **Reference Design**: `https://venturi-labs.com/` (**structure and visual rhythm only**: layout, spacing, monochrome palette, section cadence. **Never its wording.** See D1 in §7.1.)
 > **Live Local Preview**: `http://localhost:3000` (`npm run dev`), or `http://localhost:3100` (static export served from `oren-storefront/out`).
-> **Git branch for Phase 2:** `phase-2-polish` (checkpoint `6570cb4`). Do not work on `main`.
+> **Git branch for Phase 2:** `phase-2-polish` (checkpoint `7b9ff5b` (Phase 2 complete)). Do not work on `main`.
 
 ---
 
@@ -27,6 +27,8 @@
 | `CL-05` | Visual review against the reference, then punch list | **Claude** | **Done** | read-only, then punch list | OC-13 ✅ |
 | `OC-15` | Inner-page punch list from CL-05 (About hero, PDP thumbnail labels) | **OpenCode** | **Done** | (released) | `CL-05` ✅ |
 | `CL-06` | Final gate: lint, typecheck, build, grep, Lighthouse | **Claude** | **Done (passed)** | read-only | `OC-15` |
+| `CL-08` | Copy trim (unslop copy pass): homepage + shared data | **Claude** | **Done** | `src/components/home/*`, `product-card.tsx`, `src/app/page.tsx`, `src/data/site.ts`, `src/data/products.ts` (data files taken by lead for this task) | user request 2026-12-13 |
+| `OC-16` | Copy trim on inner pages (same rules as CL-08) | **OpenCode** | **Done** | (released) | `CL-08` ✅ |
 
 **Rules of the board**
 1. **One owner per file at a time.** A file listed under an `Active` task is locked. Nobody else edits it, even for a one-line fix. Put the request in the Agent Log (§0.1) instead.
@@ -67,6 +69,10 @@
 | 2026-12-13 | OpenCode | `OC-15` | **Review.** §7.9 items 1–3, only the two briefed files edited. Before → after: (1) `src/app/pages/about-us/page.tsx` H1 "Recovery you can check." → "Recovery, with the numbers shown." (paragraph under it unchanged); (2) same file hero right panel placeholder (grey `bg-[var(--color-mist)]` box with giant "OREN" text) → plain `<img src="/images/hero/hero-dual-bottles-1280.webp" alt="Both Oren glass bottles, Night Recovery Capsule and Active Recovery" loading="eager" className="h-full w-full object-cover">` with the usual eslint-disable comment, panel size/radius/border kept (`aspect-[4/3] overflow-hidden border-white/15`); (3) `src/components/product/product-gallery.tsx` thumbnail caption class `truncate text-[12px] ...` → `hidden md:block truncate text-[12px] ...` (caption hidden below `md`, image `alt` text unchanged for screen readers). `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21), separate commands; built About page verified to preload/reference the new `-1280.webp` hero image. No commit. |
 | 2026-12-13 | Claude | `OC-15` | **Done (lead review).** All three items are as briefed. The About H1 "Recovery, with the numbers shown." no longer duplicates the homepage, the hero panel now shows the real dual-bottle photo (checked at 1440), and the PDP thumbnail captions are hidden below `md` with alts intact. Lint, typecheck and build (21/21) pass. **Lead nit, fixed by Claude after release:** the caption's padded wrapper stayed visible on mobile and left a 12px empty strip under each thumbnail (button 70px vs image 56px), so `hidden md:block` moved from the `<p>` to its wrapper `<div>`. **All OpenCode tasks for Phase 2 are complete.** Next: CL-06 final gate. |
 | 2026-12-13 | Claude | `CL-06` | **Done: final gate passed.** Clean `out/` + `.next`: lint 0 problems, typecheck pass, build 21/21. **Forbidden-content scan of `out/`:** 0 prices (₹/INR/AED/Rs), 0 Venturi / System 001 / MOTION POWER / lorem, 0 reviews/ratings/discount/wholesale, 0 JPG references, no `next/font/google`. Two `checkout` hits accepted: the shipping page says "shown at checkout once live", and the cart's checkout button only renders for a non-empty cart, which is unreachable because products show Coming soon / Contact us. **Fixes made during the gate (Claude files):** the first range product card no longer loads eagerly (`page.tsx`), the magnesium-tab illustration is now `loading="lazy"`, and the story link's `aria-label` now starts with its visible text "About Oren" (label-content-name-mismatch). **Lighthouse (production build served with gzip), mobile:** home Accessibility 100 / Best Practices 100 / SEO 100; PDP Accessibility 100 / Best Practices 96 / SEO 100; home desktop Accessibility 100 / Best Practices 96 / SEO 100. **Core Web Vitals (Slow 4G, 4× CPU, 412px mobile):** home LCP 2.32 s (was 3.50 s before the preload fix), CLS 0.00; PDP LCP 2.07 s, CLS 0.00. Both are within Google's "good" band (LCP ≤ 2.5 s). The DevTools tool reports Lighthouse performance as a trace, not a 0–100 score. **Known, not fixed (follow-up):** Next 16 segment-prefetch requests `__next.<seg>.$d$handle.__PAGE__.txt`, but the export writes it as nested folders, so static hosts 404 it. Navigation still works via fallback; the only effect is a console error and Best Practices at 96. Fix with a postbuild copy step or a Netlify rewrite. `/favicon.ico` also 404s (the site ships `icon.svg`; harmless). **Phase 2 complete. Nothing committed, awaiting user OK.** |
+| 2026-12-13 | Claude | `Q2` | **Committed with user approval.** `7b9ff5b` on `phase-2-polish`: 62 files, all Phase 2 work (CL-01 to CL-07, OC-11 to OC-15). Not pushed. This is the restore point for any Phase 3 work. |
+| 2026-12-13 | Claude | `CL-08` | **Done (copy-only unslop pass, design untouched).** User asked for far less text, filler removed, easier reading. **Rules applied:** one idea per line; each fact said once per section; every mg dose kept exact; no trailing periods on headlines/subheads; no outcome claims nobody can check. **Removed claims:** "less lingering soreness", "clear mornings", "no next-day grogginess", "gut resilience", "immune", "without stomach upset", "easy on digestion". Ingredient lines now say what each ingredient *is*. The "Melatonin grogginess" gap card became "Melatonin by default: Many night formulas rely on melatonin. Night Recovery has none." (resolves the open melatonin-claim question). **Volume:** homepage 897 → 704 words (−22%); FAQ answers 22–30 → 5–20 words; product subtitles, when-to-use and collection descriptions cut to one short line. Doses verified present on home and both PDPs; 0 claim words left on those pages. Lint, typecheck and build (21/21) pass; every section checked at 1440, no layout shifts. **Kept on purpose:** uppercase mono eyebrows (design pattern), policy pages (legal text, already 46–80 words). |
+| 2026-12-13 | OpenCode | `OC-16` | **Review.** §7.10 copy trim, text-only in the four briefed files (no classes/layout/components touched). Before → after: PDP — COA note "Independent accredited batch Certificates of Analysis (COA) will be published here for every commercial batch at launch." → "Batch certificates of analysis will be published here at launch."; label note "Pre-launch specification: final FSSAI category, RDA percentages, excipients, allergens, licence details and HSN tax rate will appear on the approved glass-bottle label at commercial release." → "Final label details (FSSAI category, RDA, allergens, licence) will appear at launch."; story paragraph "Imported Tart Cherry, zero melatonin, declared milligrams per tablet, and glass bottle packaging." → "Imported tart cherry, zero melatonin, every milligram declared."; heading/subhead trailing periods dropped ("When to use it, and when to skip it.", "What is inside." + its copy line, "See how Oren formats each label.", "Compare both formulas.", "The other half of the routine."). About — hero paragraph → "Chewable recovery tablets in glass bottles, with every milligram on the label."; body P1 → "Many supplement labels hide the actual dose. Extract amounts are listed without standardisation percentages."; P2 → "Oren shows exact milligram doses and extract standardisation on the front. It also says when rest or food is enough."; P3 → "Every formula and label will go through FSSAI review and batch testing before launch." (future tense per brief); pillar copies trimmed (100/200 mg per tablet doses kept exact; no-shaker line kept short); heading periods dropped (H1, "Why Oren exists.", "Four brand pillars.", "Both formulas, in glass bottles."). Collections/contact — no sentence over 15 words found in page-owned text (descriptions are data-driven, already trimmed by CL-08); heading periods dropped ("This collection is being prepared.", "Talk to a human.", "Support answers."). Word count (same script method both passes: visible JSX text + string literals, class/attr values excluded): PDP 173 → 148, About 249 → 194, Collections 41 → 41, Contact 25 → 25 — script denominators include fixed labels/aria/data strings outside the trim, so the prose-block cuts are larger than the script percentages (About body/pillar prose ≈157 → 95 words). `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21), separate commands. No commit. |
+| 2026-12-13 | Claude | `OC-16` | **Done (lead review).** The diff is text-only: the four `className` lines carry text beside unchanged classes. Every brief target was met: the About testing line is now future tense ("will go through FSSAI review and batch testing before launch"); the COA and label notes are one short sentence each; heading periods are dropped across PDP, About, collections and contact. Doses exact (100/200 mg tart cherry). Lint, typecheck and build (21/21) pass; the built site has 0 "accredited" and 0 outcome-claim words; About checked at 1440. **Lead fix after release:** the About pillar "All-in-one recovery blends: Daily and evening formulas in a single tablet" was factually wrong (they are two separate tablets) and contradicted "no blends". It is now "Several actives per tablet: Four in Night Recovery, five in Active Recovery." **Copy trim (CL-08 + OC-16) complete; ready to commit.** |
 
 ---
 
@@ -466,4 +472,35 @@ Edit ONLY: src/app/pages/about-us/page.tsx and src/components/product/product-ga
 Change nothing else. Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
 When done: set OC-15 to `Review` in §0 (edit only that row) and append one Agent Log row with before/after for each item.
 Never set `Done`. Do NOT git commit.
+```
+
+### 7.10 Ready-to-paste OpenCode brief: `OC-16` (copy trim on inner pages)
+
+```text
+Read TASK_SHEET.md §0 (board rules 1-5), §1, and the latest Claude CL-08 row in §0.1 (the rules to follow).
+Before starting, check §0: every task in OC-16's "Waits on" column must be ✅/`Done`. If not, stop and report. Otherwise set OC-16 to `Active` (edit only that row).
+Edit ONLY: src/app/products/[handle]/page.tsx, src/app/pages/about-us/page.tsx, src/app/collections/[handle]/page.tsx,
+src/app/pages/contact/page.tsx. Text only: do NOT change classes, layout, components, or section order.
+
+Rules (same as CL-08): one idea per line; say each fact once per section; keep every mg dose exact; no trailing period on
+headings, subheads, buttons or labels (multi-sentence paragraphs keep periods); no hype; no outcome claims nobody can check
+(soreness, sleep quality, immunity, digestion, "clear mornings"); no Venturi phrasing. Aim to cut each page's prose by about 40%.
+
+Targets:
+1. PDP (products/[handle]/page.tsx):
+   - line ~248 COA note -> "Batch certificates of analysis will be published here at launch."
+   - line ~314 label note -> "Final label details (FSSAI category, RDA, allergens, licence) will appear at launch."
+   - line ~346 -> "Imported tart cherry, zero melatonin, every milligram declared."
+   - line ~359 SectionHeading title "Compare both formulas." -> "Compare both formulas" (keep its copy line).
+   - Drop trailing periods on the other section headings in this file (e.g. "What is inside.", "When to use it, and when to skip it.").
+2. About (pages/about-us/page.tsx):
+   - line ~43 -> "Chewable recovery tablets in glass bottles, with every milligram on the label."
+   - lines ~67-73: cut the three paragraphs to at most 2 short sentences each. Line ~73 must be FUTURE tense, because testing is not done yet:
+     "Every formula and label will go through FSSAI review and batch testing before launch."
+   - Drop trailing periods on headings (e.g. "Why Oren exists.").
+3. Collections + contact: trim any sentence over 15 words; drop trailing periods on headings and buttons.
+
+Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
+When done: set OC-16 to `Review` in §0 (edit only that row) and append one Agent Log row with a before/after table and
+the word count of each page before and after. Never set `Done`. Do NOT git commit.
 ```

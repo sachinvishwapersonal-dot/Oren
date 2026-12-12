@@ -25,11 +25,11 @@ export function NightSpotlight() {
       <Container className="relative z-10 flex flex-col items-center pt-16 text-center md:pt-24">
         <Eyebrow light className="mb-4">{sectionEyebrows.spotlight}</Eyebrow>
         <h2 className="m-0 max-w-[16ch] text-balance text-[clamp(30px,5.2vw,54px)] font-light leading-[1.08] tracking-[-0.03em] text-white">
-          Overnight recovery, without melatonin.
+          Overnight recovery, without melatonin
         </h2>
 
         <p className="mt-4 max-w-[46ch] text-pretty text-[14px] font-light leading-[1.55] text-white/80 md:text-[16px]">
-          100 mg imported Tart Cherry, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha, and 50 mg L-Theanine in one chewable tablet.
+          100 mg tart cherry, 150 mg magnesium, 100 mg KSM-66 and 50 mg L-Theanine per tablet.
         </p>
 
         <div className="mt-6 pb-[54vw] md:mt-7 md:pb-[max(410px,26vw)]">

@@ -43,7 +43,7 @@ export function HeroShowcase({
           <h1 className="m-0 text-[min(34px,8.2vw)] font-light leading-[1.04] tracking-[-0.025em] text-white md:text-[clamp(40px,3.7vw,62px)]">
             Recovery you
             <br />
-            <strong className="font-medium">can check.</strong>
+            <strong className="font-medium">can check</strong>
           </h1>
 
           <p className="mt-3 text-[16px] font-light leading-[1.35] text-white/90 md:mt-4 md:text-[18px]">

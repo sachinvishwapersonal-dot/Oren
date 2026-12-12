@@ -176,7 +176,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-20">
             <div>
               <h2 className="text-balance text-4xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl">
-                When to use it, and when to skip it.
+                When to use it, and when to skip it
               </h2>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/75">
                 {product.whenToUse}
@@ -234,8 +234,8 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
               <SectionHeading
-                title="What is inside."
-                copy={`Exact active ingredients declared in ${product.formulaTableUnit} for ${product.title}.`}
+                title="What is inside"
+                copy={`Exact active ingredients declared in ${product.formulaTableUnit} for ${product.title}`}
               />
               <div className="mt-8 border border-[var(--color-line)] bg-[var(--color-mist)] p-5">
                 <div className="flex items-center gap-2.5">
@@ -245,7 +245,7 @@ export default async function ProductPage({ params }: PageProps) {
                   </p>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-[var(--color-graphite)]">
-                  Independent accredited batch Certificates of Analysis (COA) will be published here for every commercial batch at launch.
+                  Batch certificates of analysis will be published here at launch.
                 </p>
               </div>
             </div>
@@ -311,7 +311,7 @@ export default async function ProductPage({ params }: PageProps) {
                     <span className="text-right font-medium">Zero melatonin</span>
                   </div>
                   <p className="pt-3 text-xs leading-5 text-[var(--color-graphite)]">
-                    Pre-launch specification: final FSSAI category, RDA percentages, excipients, allergens, licence details and HSN tax rate will appear on the approved glass-bottle label at commercial release.
+                    Final label details (FSSAI category, RDA, allergens, licence) will appear at launch.
                   </p>
                 </div>
               </details>
@@ -340,10 +340,10 @@ export default async function ProductPage({ params }: PageProps) {
             <div className="flex flex-col justify-between p-7 md:p-10">
               <div>
                 <h2 className="text-balance text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl">
-                  See how Oren formats each label.
+                  See how Oren formats each label
                 </h2>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">
-                  Imported Tart Cherry, zero melatonin, declared milligrams per tablet, and glass bottle packaging.
+                  Imported tart cherry, zero melatonin, every milligram declared.
                 </p>
               </div>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
@@ -356,7 +356,7 @@ export default async function ProductPage({ params }: PageProps) {
 
       <section className="bg-[var(--color-mist)] py-20 md:py-28">
         <Container>
-          <SectionHeading title="Compare both formulas." copy="Both formulas are in pre-launch preparation." />
+          <SectionHeading title="Compare both formulas" copy="Both formulas are in pre-launch preparation." />
           <div
             className="mt-10 overflow-x-auto border border-[var(--color-line)] bg-white"
             role="region"
@@ -399,7 +399,7 @@ export default async function ProductPage({ params }: PageProps) {
       <section className="bg-[var(--color-paper)] py-20 md:py-28">
         <Container>
           <div className="flex items-end justify-between gap-6">
-            <SectionHeading title="The other half of the routine." />
+            <SectionHeading title="The other half of the routine" />
             <ButtonLink href="/collections/all-products" variant="outline">
               Shop all
             </ButtonLink>
