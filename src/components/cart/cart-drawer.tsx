@@ -207,7 +207,7 @@ export function CartDrawer() {
                           {companion.title}
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--color-graphite)]">
-                          {companion.subtitle} · {formatPrice(companion.price)}
+                          {companion.subtitle} ({formatPrice(companion.price)})
                         </p>
                       </div>
                       <button
@@ -238,7 +238,7 @@ export function CartDrawer() {
                 </span>
               </div>
               <p className="mt-1.5 text-xs text-[var(--color-graphite)]">
-                Pre-launch formula showcase — ordering opens at launch.
+                Pre-launch formula showcase. Ordering opens at launch.
               </p>
               <Link
                 href="/cart"

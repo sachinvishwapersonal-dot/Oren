@@ -5,57 +5,67 @@ import { Container } from "@/components/ui/primitives";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[var(--color-ink)] text-white">
+    <footer className="border-t border-[#DEDEDE] bg-white text-[var(--color-ink)]">
       <Container>
-        <div className="grid gap-12 py-16 md:grid-cols-[1.2fr_2fr] md:py-20">
+        <div className="grid gap-12 py-14 md:grid-cols-[1.1fr_1.4fr_1.3fr] md:py-16">
           <div>
-            <Link href="/" className="text-3xl font-bold tracking-[0.16em]">OREN</Link>
-            <p className="mt-5 max-w-xs text-sm leading-6 text-white/70">
-              Recovery you can check. Declared per-tablet milligram doses, standardised actives, and clear usage guidance.
+            <Link href="/" className="text-xl font-extrabold tracking-[0.18em] text-[var(--color-ink)]">
+              OREN
+            </Link>
+            <p className="mt-4 max-w-xs text-xs leading-5 text-[var(--color-graphite)]">
+              Night Recovery Capsule and Active Recovery chewable tablets in glass bottles.
             </p>
-            <div className="mt-8 max-w-sm">
+          </div>
+
+          <div className="grid grid-cols-2 gap-8">
+            <ul className="space-y-2.5">
+              {navigation.footer.slice(0, 6).map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-xs uppercase tracking-[0.06em] text-[var(--color-graphite)] transition-colors hover:text-[var(--color-ink)]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="space-y-2.5">
+              {navigation.footer.slice(6).map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-xs uppercase tracking-[0.06em] text-[var(--color-graphite)] transition-colors hover:text-[var(--color-ink)]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[var(--color-ink)]">
+              Join the community
+            </p>
+            <p className="mt-1 text-xs text-[var(--color-graphite)]">
+              Pre-launch formula notes and release updates.
+            </p>
+            <div className="mt-4 max-w-sm">
               <NewsletterForm compact />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.16em] text-white/60">Shop</p>
-              <ul className="mt-5 space-y-3">
-                {navigation.footer.slice(0, 4).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="text-sm text-white/65 transition-colors hover:text-white">{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.16em] text-white/60">Support</p>
-              <ul className="mt-5 space-y-3">
-                {navigation.footer.slice(4, 8).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="text-sm text-white/65 transition-colors hover:text-white">{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.16em] text-white/60">Legal</p>
-              <ul className="mt-5 space-y-3">
-                {navigation.footer.slice(8).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="text-sm text-white/65 transition-colors hover:text-white">{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
-        <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.snapshotYear} {siteConfig.name}.</p>
+
+        <div className="flex flex-col gap-3 border-t border-[#DEDEDE] py-6 text-[11px] text-[var(--color-graphite)] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {siteConfig.snapshotYear} {siteConfig.name}. All rights reserved.</p>
           <div className="flex gap-5">
-            <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="hover:text-white">Instagram</a>
-            <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
-            <a href={siteConfig.social.tiktok} target="_blank" rel="noreferrer" className="hover:text-white">TikTok</a>
+            <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[var(--color-ink)]">
+              Instagram
+            </a>
+            <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[var(--color-ink)]">
+              LinkedIn
+            </a>
           </div>
         </div>
       </Container>

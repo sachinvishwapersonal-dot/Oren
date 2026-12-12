@@ -2,144 +2,212 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Product } from "@/data/products";
-import { Container, SectionHeading } from "@/components/ui/primitives";
+import { exploreSystemRows } from "@/data/products";
+import { Container } from "@/components/ui/primitives";
 
-export function ExploreSystemSection({ products }: { products: Product[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const product = products[activeIndex] ?? products[0];
+const rowBadges: Record<
+  string,
+  { primary: string; primaryBg: string; secondary: string }
+> = {
+  "night-recovery": {
+    primary: "Tart Cherry",
+    primaryBg: "#B3263E",
+    secondary: "Zero Melatonin",
+  },
+  "active-recovery": {
+    primary: "Tart Cherry",
+    primaryBg: "#111111",
+    secondary: "Post-Training",
+  },
+};
+
+export function ExploreSystemSection() {
+  const [openHandle, setOpenHandle] = useState<string | null>(null);
+
+  function toggleRow(handle: string) {
+    setOpenHandle((current) => (current === handle ? null : handle));
+  }
 
   return (
-    <section id="system" className="bg-[var(--color-paper)] py-20 md:py-28">
+    <section id="system" className="bg-white pb-12 pt-10 md:pb-16 md:pt-14">
       <Container>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            title="Inspect each bottle."
-            copy="Switch between Night Recovery and Active Recovery to check every ingredient in milligrams per tablet."
-          />
-          <div
-            role="tablist"
-            aria-label="Select recovery formula"
-            className="inline-flex border border-[var(--color-line)] bg-[var(--color-mist)] p-1"
-          >
-            {products.map((item, index) => {
-              const selected = index === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveIndex(index)}
-                  className={`px-4 py-2.5 text-sm font-semibold transition-colors ${
-                    selected
-                      ? "bg-[var(--color-ink)] text-white"
-                      : "text-[var(--color-graphite)] hover:text-[var(--color-ink)]"
-                  }`}
-                >
-                  {item.id === "night-recovery" ? "Night Recovery" : "Active Recovery"}
-                </button>
-              );
-            })}
-          </div>
+        <div className="mb-6 md:mb-9">
+          <h2 className="m-0 text-[clamp(26px,4.5vw,44px)] font-light leading-[1.1] tracking-[-0.03em] text-[#111111]">
+            Explore the Oren System
+          </h2>
         </div>
 
-        <div className="mt-10 grid items-stretch border border-[var(--color-line)] bg-white lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative flex flex-col justify-between border-b border-[var(--color-line)] bg-[var(--color-mist)] p-6 md:p-10 lg:border-b-0 lg:border-r">
-            <div
-              className="absolute inset-x-0 top-0 h-1"
-              style={{ backgroundColor: product.accentHex }}
-            />
-            <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-[var(--color-graphite)]">
-                {product.packaging}
-              </span>
-              <span
-                className="font-semibold"
-                style={{ color: product.accentHex }}
+        <div className="border-t border-[#111111]/16">
+          {exploreSystemRows.map((row) => {
+            const isOpen = openHandle === row.handle;
+            const badge = rowBadges[row.handle] ?? {
+              primary: "Tart Cherry",
+              primaryBg: "#111111",
+              secondary: "Chewable Tablets",
+            };
+
+            return (
+              <div
+                key={row.handle}
+                className="border-b border-[#111111]/16"
               >
-                Coming soon
-              </span>
-            </div>
-
-            <div className="my-6 flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.image}
-                alt={product.title}
-                className="max-h-[380px] w-full object-contain"
-              />
-            </div>
-
-            <p className="text-center text-xs text-[var(--color-graphite)]">
-              {product.servings} chewable tablets ({product.servingWeight} per tablet)
-            </p>
-          </div>
-
-          <div className="flex flex-col justify-between p-6 md:p-10">
-            <div>
-              <p
-                className="text-xs font-semibold"
-                style={{ color: product.accentHex }}
-              >
-                {product.whenToUseTag}
-              </p>
-              <h3 className="mt-2 text-3xl font-bold tracking-[-0.04em] text-[var(--color-ink)] md:text-4xl">
-                {product.title}
-              </h3>
-              <p className="mt-4 max-w-xl text-sm leading-6 text-[var(--color-graphite)] md:text-base">
-                {product.whenToUse}
-              </p>
-
-              <div className="mt-6 border-y border-[var(--color-line)] py-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-graphite)]">
-                  <span>Ingredient</span>
-                  <span>{product.formulaTableUnit}</span>
-                </div>
-                <div className="mt-3 space-y-2.5">
-                  {product.formulaBreakdown.map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-baseline justify-between gap-4 text-sm"
-                    >
-                      <span className="font-medium text-[var(--color-ink)]">
-                        {item.name}
+                <button
+                  type="button"
+                  onClick={() => toggleRow(row.handle)}
+                  aria-expanded={isOpen}
+                  aria-controls={`explore-panel-${row.handle}`}
+                  className="group -mx-3 flex w-[calc(100%+24px)] items-center justify-between gap-4 rounded-[4px] px-3 py-5 text-left transition-colors duration-200 hover:bg-[#F4F4F4] md:-mx-4 md:w-[calc(100%+32px)] md:px-4 md:py-6"
+                >
+                  <div className="min-w-0">
+                    <p className="m-0 text-[18px] font-normal leading-[1.18] tracking-[-0.015em] text-[#111111] md:text-[21px]">
+                      {row.title}
+                    </p>
+                    <p className="mt-1 text-[11px] font-normal uppercase tracking-[0.09em] text-[#666666]">
+                      {row.eyebrow}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                      <span
+                        className="inline-flex h-[24px] items-center rounded-[2px] px-2.5 text-[11px] font-medium uppercase tracking-[0.06em] text-white"
+                        style={{ backgroundColor: badge.primaryBg }}
+                      >
+                        {badge.primary}
                       </span>
-                      <span className="shrink-0 font-semibold text-[var(--color-ink)]">
-                        {item.amount}
+                      <span
+                        aria-hidden="true"
+                        className="text-[11px] font-normal leading-none text-[#111111]"
+                      >
+                        +
+                      </span>
+                      <span className="inline-flex h-[24px] items-center rounded-[3px] border border-[#111111]/14 bg-white px-2.5 text-[11px] font-normal uppercase tracking-[0.06em] text-[#111111]">
+                        {badge.secondary}
                       </span>
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3.5">
+                    <span className="hidden text-[11px] font-normal uppercase tracking-[0.1em] text-[#111111] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 md:inline-block md:translate-x-1.5">
+                      {isOpen ? "Close" : "Inspect"}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="relative block h-[34px] w-[34px] shrink-0 rounded-full border border-[#111111]/25 transition-colors duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] md:h-[38px] md:w-[38px]"
+                    >
+                      <span className="absolute left-1/2 top-1/2 block h-[1.5px] w-4 -translate-x-1/2 -translate-y-1/2 bg-[#111111] transition-colors duration-200 group-hover:bg-white md:w-[18px]" />
+                      <span
+                        className={`absolute left-1/2 top-1/2 block h-4 w-[1.5px] -translate-x-1/2 -translate-y-1/2 bg-[#111111] transition-all duration-200 group-hover:bg-white md:h-[18px] ${
+                          isOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
+                        }`}
+                      />
+                    </span>
+                  </div>
+                </button>
+
+                <div
+                  id={`explore-panel-${row.handle}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="flex flex-col gap-6 pb-7 pt-2 md:flex-row md:items-start md:gap-10 md:pb-9">
+                      <Link
+                        href={row.href}
+                        className="block w-full shrink-0 overflow-hidden rounded-[4px] bg-[#F2F2F2] md:w-[32%] md:max-w-[380px]"
+                      >
+                        <div className="aspect-square w-full overflow-hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={row.image}
+                            alt={row.imageAlt}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                          />
+                        </div>
+                      </Link>
+
+                      <div className="min-w-0 flex-1">
+                        <ul className="m-0 grid grid-cols-2 gap-2 p-0 sm:grid-cols-3 lg:grid-cols-5">
+                          {row.stats.map((stat) => (
+                            <li
+                              key={stat.label}
+                              className="list-none rounded-[4px] bg-[#F4F4F4] px-3 py-3"
+                            >
+                              <span className="block whitespace-nowrap text-[19px] font-light leading-none tracking-[-0.02em] text-[#111111] md:text-[21px]">
+                                {stat.value}
+                              </span>
+                              <span className="mt-2 block text-[11px] font-normal leading-[1.35] text-[#5A5A5A]">
+                                {stat.label}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-4 rounded-[4px] bg-[#0B0B0B] p-4 text-white md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:px-6 md:py-5">
+                          <div>
+                            <p className="m-0 text-[11px] font-normal uppercase tracking-[0.1em] text-[#A0A3A6]">
+                              Per-tablet breakdown ({row.dosageUnit})
+                            </p>
+                            <p className="mt-2 max-w-[52ch] text-[14px] font-light leading-[1.5] text-white/90 md:text-[15px]">
+                              {row.summary}
+                            </p>
+                          </div>
+                          <div className="mt-4 flex items-center gap-5 border-t border-white/15 pt-3 md:mt-0 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                            <div>
+                              <span className="block text-[22px] font-light leading-none text-white">
+                                30
+                              </span>
+                              <span className="mt-1.5 block text-[11px] text-[#A0A3A6]">
+                                Chewable tablets
+                              </span>
+                            </div>
+                            <div className="border-l border-white/20 pl-5">
+                              <span className="block text-[14px] font-normal text-white">
+                                Glass bottle
+                              </span>
+                              <span className="mt-1.5 block text-[11px] text-[#A0A3A6]">
+                                Full mg label
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-5">
+                          <p className="m-0 text-[11px] font-normal uppercase tracking-[0.1em] text-[#666666]">
+                            When to use
+                          </p>
+                          <ul className="m-0 mt-2 flex flex-wrap gap-2 p-0">
+                            {row.whenToUse.map((chip) => (
+                              <li
+                                key={chip}
+                                className="list-none rounded-[4px] border border-[#111111]/25 px-3.5 py-2 text-[11px] font-normal uppercase tracking-[0.06em] text-[#111111]"
+                              >
+                                {chip}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-5 flex flex-wrap gap-2.5">
+                          <Link
+                            href={row.href}
+                            className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#2A2A2A]"
+                          >
+                            View {row.title}
+                          </Link>
+                          <Link
+                            href="/collections/all-products"
+                            className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-[#F2F2F2] px-6 text-[11px] font-medium uppercase tracking-[0.12em] text-[#111111] transition-colors duration-200 hover:bg-[#E5E5E5]"
+                          >
+                            Compare both
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {product.useCases.map((useCase) => (
-                  <span
-                    key={useCase}
-                    className="border border-[var(--color-line)] bg-[var(--color-mist)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]"
-                  >
-                    {useCase}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={`/products/${product.handle}`}
-                className="inline-flex min-h-12 items-center justify-center bg-[var(--color-ink)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:opacity-90"
-              >
-                Open {product.id === "night-recovery" ? "Night Recovery" : "Active Recovery"}
-              </Link>
-              <Link
-                href="/collections/all-products"
-                className="inline-flex min-h-12 items-center justify-center border border-[var(--color-ink)] bg-white px-6 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-ink)] hover:text-white"
-              >
-                View all products
-              </Link>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </Container>
     </section>

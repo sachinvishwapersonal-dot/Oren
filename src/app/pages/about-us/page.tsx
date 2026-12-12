@@ -30,13 +30,13 @@ const aboutPageJsonLd = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="pt-[88px] md:pt-[96px]">
+    <main id="main-content" className="pt-28 md:pt-32">
       <JsonLd data={aboutPageJsonLd} />
       <section className="bg-[var(--color-ink)] py-16 text-white md:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
+              <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-7xl">
                 Recovery you can check.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/70">
@@ -84,7 +84,7 @@ export default function AboutPage() {
               ["Chewable glass bottles", "Glass bottles designed for your bedside table and gym bag without needing a shaker."],
             ].map(([title, copy]) => (
               <article key={title} className="border-t border-[var(--color-ink)] pt-6">
-                <h2 className="text-xl font-semibold tracking-[-0.025em]">
+                <h2 className="text-xl font-medium tracking-[-0.02em]">
                   {title}
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-[var(--color-graphite)]">
@@ -108,18 +108,18 @@ export default function AboutPage() {
                 key={label}
                 className="border border-[var(--color-line)] bg-white p-7"
               >
-                <p className="text-5xl font-semibold tracking-[-0.065em]">{value}</p>
+                <p className="text-5xl font-light tracking-[-0.03em]">{value}</p>
                 <p className="mt-4 text-sm text-[var(--color-graphite)]">{label}</p>
               </div>
             ))}
           </div>
           <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-[var(--color-line)] pt-10 md:flex-row md:items-center">
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.045em] md:text-4xl">
+            <h2 className="max-w-2xl text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-4xl">
               Explore the range.
             </h2>
             <Link
               href="/collections/all-products"
-              className="inline-flex items-center gap-3 text-sm font-semibold"
+              className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em]"
             >
               Shop the range <ArrowIcon size={16} />
             </Link>

@@ -158,7 +158,7 @@ export function CartView() {
                         {companion.title}
                       </p>
                       <p className="mt-0.5 text-xs text-[var(--color-graphite)]">
-                        {companion.subtitle} · {formatPrice(companion.price)}
+                        {companion.subtitle} ({formatPrice(companion.price)})
                       </p>
                     </div>
                     <button

@@ -52,7 +52,7 @@ const storageKey = "oren-cart-v1";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [rawItems, setRawItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -60,7 +60,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (stored) {
         const parsed = JSON.parse(stored) as CartItem[];
         if (Array.isArray(parsed)) {
-          // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate client-only cart after mount
+          // eslint-disable-next-line react-hooks/set-state-in-effect -- load client-only cart after mount
           setRawItems(
             parsed.filter(
               (item) =>
@@ -75,15 +75,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {
       window.localStorage.removeItem(storageKey);
     } finally {
-      setHydrated(true);
+      setReady(true);
     }
   }, []);
 
   useEffect(() => {
-    if (hydrated) {
+    if (ready) {
       window.localStorage.setItem(storageKey, JSON.stringify(rawItems));
     }
-  }, [rawItems, hydrated]);
+  }, [rawItems, ready]);
 
   useEffect(() => {
     if (!isOpen) return;

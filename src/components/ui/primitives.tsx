@@ -8,7 +8,7 @@ export function Container({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={`mx-auto w-full max-w-[1425px] px-4 md:px-5 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1425px] px-5 md:px-10 ${className}`}>{children}</div>;
 }
 
 export function ButtonLink({
@@ -54,8 +54,8 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`font-mono text-xs font-medium tracking-[0.16em] ${
-        light ? "text-white/60" : "text-[var(--color-graphite)]"
+      className={`text-xs font-normal tracking-wide ${
+        light ? "text-white/70" : "text-[#666666]"
       }`}
     >
       {children}
@@ -82,7 +82,7 @@ export function SectionHeading({
     >
       {eyebrow ? <Eyebrow light={light}>{eyebrow}</Eyebrow> : null}
       <h2
-        className={`${eyebrow ? "mt-4 " : ""}text-balance text-4xl font-bold leading-[1.05] tracking-[-0.045em] md:text-5xl ${
+        className={`${eyebrow ? "mt-4 " : ""}text-balance text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl ${
           light ? "text-white" : "text-[var(--color-ink)]"
         }`}
       >

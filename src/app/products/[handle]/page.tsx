@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: PageProps) {
   };
 
   return (
-    <main id="main-content" className="pt-[88px] md:pt-[96px]">
+    <main id="main-content" className="pt-28 md:pt-32">
       <JsonLd data={[productJsonLd, breadcrumbJsonLd]} />
       <section className="bg-[var(--color-paper)] py-10 md:py-16">
         <Container>
@@ -124,17 +124,14 @@ export default async function ProductPage({ params }: PageProps) {
             <ProductGallery product={product} />
 
             <div>
-              <h1 className="text-balance text-4xl font-bold leading-[1.02] tracking-[-0.045em] md:text-6xl">
+              <h1 className="text-balance text-4xl font-light leading-[1.08] tracking-[-0.03em] md:text-6xl">
                 {product.title}
               </h1>
               <p className="mt-4 text-lg text-[var(--color-graphite)]">
                 {product.subtitle}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <span
-                  className="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white"
-                  style={{ backgroundColor: product.accentHex }}
-                >
+                <span className="inline-flex items-center rounded-[3px] bg-[#111111] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white">
                   Coming soon
                 </span>
                 <span className="text-sm text-[var(--color-graphite)]">
@@ -181,7 +178,7 @@ export default async function ProductPage({ params }: PageProps) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-20">
             <div>
-              <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
+              <h2 className="text-balance text-4xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl">
                 When to use it, and when to skip it.
               </h2>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/75">
@@ -218,10 +215,7 @@ export default async function ProductPage({ params }: PageProps) {
                   </p>
                 </div>
               ))}
-              <div
-                className="p-6 text-white"
-                style={{ backgroundColor: product.accentHex }}
-              >
+              <div className="rounded-[3px] bg-[#111111] p-6 text-white">
                 <p className="text-xs text-white/90">Tablets per bottle</p>
                 <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
                   {product.servings}
@@ -341,14 +335,14 @@ export default async function ProductPage({ params }: PageProps) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={product.hoverImage}
-                alt={product.title}
+                alt={`${product.title} lifestyle view`}
                 loading="lazy"
                 className="h-full w-full object-cover opacity-90"
               />
             </div>
             <div className="flex flex-col justify-between p-7 md:p-10">
               <div>
-                <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] md:text-5xl">
+                <h2 className="text-balance text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl">
                   See how Oren formats each label.
                 </h2>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">
@@ -395,10 +389,7 @@ export default async function ProductPage({ params }: PageProps) {
                       {item.productType}, {item.packaging.toLowerCase()}
                     </td>
                     <td className="p-5">{item.keyDose}</td>
-                    <td
-                      className="p-5 text-xs font-semibold"
-                      style={{ color: item.accentHex }}
-                    >
+                    <td className="p-5 text-xs font-semibold text-[#111111]">
                       Coming soon
                     </td>
                     <td className="p-5 text-[var(--color-graphite)]">

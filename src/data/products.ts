@@ -29,7 +29,6 @@ export type Product = {
   packaging: "Glass bottle";
   price: number;
   compareAtPrice?: number;
-  currency: "INR";
   available: boolean;
   tone: ProductTone;
   badge?: string;
@@ -76,7 +75,7 @@ export const products: Product[] = [
     productType: "Chewable tablets",
     packaging: "Glass bottle",
     price: 0,
-    currency: "INR",
+
     available: false,
     tone: "mint",
     image: "/images/products/night-recovery-bottle.jpg",
@@ -178,7 +177,7 @@ export const products: Product[] = [
     productType: "Chewable tablets",
     packaging: "Glass bottle",
     price: 0,
-    currency: "INR",
+
     available: false,
     tone: "lilac",
     image: "/images/products/active-recovery-bottle.jpg",
@@ -305,6 +304,76 @@ export const collections: Collection[] = [
     tone: "lilac",
   },
 ];
+
+export type ExploreSystemRow = {
+  /** Product handle — only `night-recovery` or `active-recovery`. */
+  handle: string;
+  title: string;
+  eyebrow: string;
+  /** Plain-English recovery summary (1–2 sentences). */
+  summary: string;
+  /** Per-tablet dosage stat pills, exact mg from the formula label. */
+  stats: { label: string; value: string }[];
+  /** 3–4 "When to use" occasion chips. */
+  whenToUse: string[];
+  dosageUnit: "Mg/Tab" | "Mg/Tablet";
+  image: string;
+  imageAlt: string;
+  href: string;
+};
+
+export const exploreSystemRows: ExploreSystemRow[] = [
+  {
+    handle: "night-recovery",
+    title: "Night Recovery Capsule",
+    eyebrow: "EVENING FORMULA",
+    summary:
+      "One chewable tablet in the evening for calm wind-down and overnight recovery, combining tart cherry, chelated magnesium, KSM-66, and L-theanine with zero melatonin.",
+    stats: [
+      { label: "Tart Cherry Extract", value: "100 mg" },
+      { label: "Magnesium Bisglycinate 22%", value: "150 mg" },
+      { label: "KSM-66 Ashwagandha (5%)", value: "100 mg" },
+      { label: "L-Theanine", value: "50 mg" },
+    ],
+    whenToUse: [
+      "Evening wind-down",
+      "After heavy training days",
+      "Bedside routine",
+      "Melatonin-free nights",
+    ],
+    dosageUnit: "Mg/Tab",
+    image: "/images/products/night-recovery-bottle.jpg",
+    imageAlt: "Night Recovery Capsule chewable tablets glass bottle",
+    href: "/products/night-recovery",
+  },
+  {
+    handle: "active-recovery",
+    title: "Active Recovery",
+    eyebrow: "POST-SESSION FORMULA",
+    summary:
+      "One chewable tablet after training for post-session repair, combining tart cherry and L-glutamine with vitamin C, zinc, and active B6. No shaker or mixing required.",
+    stats: [
+      { label: "Tart Cherry Extract", value: "200 mg" },
+      { label: "L-Glutamine", value: "200 mg" },
+      { label: "Vitamin C", value: "40 mg" },
+      { label: "Zinc (as Zinc Citrate)", value: "10 mg" },
+      { label: "Vitamin B6 (P-5-P)", value: "2 mg" },
+    ],
+    whenToUse: [
+      "After training sessions",
+      "Dense training weeks",
+      "Gym bag carry",
+      "No shaker needed",
+    ],
+    dosageUnit: "Mg/Tablet",
+    image: "/images/products/active-recovery-bottle.jpg",
+    imageAlt: "Active Recovery chewable tablets glass bottle",
+    href: "/products/active-recovery",
+  },
+];
+
+/** Alias matching the OC-02 task name (`exploreSystemData`). */
+export const exploreSystemData = exploreSystemRows;
 
 export function getProduct(handle: string) {
   return products.find((product) => product.handle === handle);

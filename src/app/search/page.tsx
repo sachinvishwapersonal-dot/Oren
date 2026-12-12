@@ -30,11 +30,11 @@ export default function SearchPage() {
   return (
     <main
       id="main-content"
-      className="bg-[var(--color-paper)] pb-20 pt-[88px] md:pt-[96px]"
+      className="bg-[var(--color-paper)] pb-20 pt-28 md:pt-32"
     >
       <section className="py-10 md:py-16">
         <Container>
-          <h1 className="text-5xl font-semibold tracking-[-0.06em] md:text-6xl">
+          <h1 className="text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-6xl">
             Search.
           </h1>
           <Suspense fallback={<SearchSkeleton />}>

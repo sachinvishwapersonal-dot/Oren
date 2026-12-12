@@ -16,10 +16,7 @@ export function ProductGallery({ product }: { product: Product }) {
         aria-label={`${product.title}, ${activeItem.label}`}
         className="relative isolate aspect-square overflow-hidden border border-[var(--color-line)] bg-white"
       >
-        <div
-          className="absolute inset-x-0 top-0 z-10 h-1.5"
-          style={{ backgroundColor: product.accentHex }}
-        />
+        <div className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[#111111]" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={activeItem.src}

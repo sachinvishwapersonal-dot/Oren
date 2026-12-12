@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="pt-[88px] md:pt-[96px]">
+    <main id="main-content" className="pt-28 md:pt-32">
       <section className="bg-[var(--color-paper)] py-16 md:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <div>
-              <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">Talk to a human.</h1>
+              <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-7xl">Talk to a human.</h1>
               <p className="mt-6 max-w-lg text-base leading-7 text-[var(--color-graphite)]">Product questions and order support start here.</p>
               <div className="mt-10 space-y-5 border-t border-[var(--color-line)] pt-8 text-sm">
                 <div><p className="text-[var(--color-graphite)]">Email</p><a href={`mailto:${siteConfig.email}`} className="mt-1 block font-medium hover:underline">{siteConfig.email}</a></div>

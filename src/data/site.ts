@@ -6,7 +6,6 @@ export const siteConfig = {
   url: "https://oren.in",
   locale: "en_IN",
   countryCode: "IN",
-  currency: "INR",
   market: "India",
   email: "hello@oren.in",
   social: {
@@ -40,12 +39,25 @@ export const navigation = {
 } as const;
 
 export const trustPoints = [
-  { title: "Imported Tart Cherry", detail: "In both formulas" },
-  { title: "Zero melatonin", detail: "No next-day grogginess" },
-  { title: "Full milligram labels", detail: "No proprietary blends" },
-  { title: "Glass bottles", detail: "30 chewable tablets" },
-  { title: "Batch lab tested", detail: "Published at launch" },
+  { title: "Imported Tart Cherry", detail: "In both formulas", icon: "cherry" },
+  { title: "Zero Melatonin", detail: "No next-day grogginess", icon: "moon" },
+  { title: "Full Milligram Labels", detail: "No proprietary blends", icon: "shield-check" },
+  { title: "Glass Bottles", detail: "Reusable 30-tablet bottles", icon: "bottle" },
+  { title: "Chewable Tablets", detail: "No powder to mix", icon: "tablet" },
 ] as const;
+
+export type TrustPoint = (typeof trustPoints)[number];
+
+export const interventionBenefits = [
+  { title: "Non-groggy wind-down", detail: "Zero melatonin, clear mornings", icon: "moon" },
+  { title: "Post-session muscle repair", detail: "Tart cherry plus L-glutamine", icon: "repair" },
+  { title: "Chelated magnesium absorption", detail: "Gentle bisglycinate, easy digestion", icon: "droplet" },
+  { title: "Standardized KSM-66 support", detail: "5% withanolides, evening calm", icon: "leaf" },
+  { title: "Chewable convenience", detail: "Measured dose, no mixing", icon: "tablet" },
+  { title: "Reusable glass packaging", detail: "30 tablets per bottle", icon: "bottle" },
+] as const;
+
+export type InterventionBenefit = (typeof interventionBenefits)[number];
 
 export const faqs = [
   {
@@ -74,11 +86,33 @@ export const faqs = [
       "Glass bottles protect sensitive botanical extracts, and chewable tablets deliver a measured milligram dose without mixing powders or carrying a shaker.",
   },
   {
+    question: "When do I take each formula?",
+    answer:
+      "Active Recovery is a post-training chewable, and Night Recovery Capsule is an evening chewable for wind-down. Follow the directions on the approved product label at launch.",
+  },
+  {
+    question: "Can I use both products in the same routine?",
+    answer:
+      "Yes. Active Recovery is taken after training sessions and Night Recovery is taken in the evening. Each is a separate formula with its own declared dose.",
+  },
+  {
+    question: "How many tablets come in a bottle?",
+    answer:
+      "Each glass bottle contains 30 chewable tablets. Every tablet carries the full milligram amounts declared on its product page.",
+  },
+  {
     question: "When will both products launch?",
     answer:
       "Night Recovery Capsule and Active Recovery are currently in pre-launch preparation and marked Coming soon. Reach out on the Contact page for launch updates.",
   },
+  {
+    question: "Can I buy them yet?",
+    answer:
+      "Not yet. Both products are shown as Coming soon with no pricing while final labels are completed. Contact us or join the newsletter to hear about launch availability.",
+  },
 ] as const;
+
+export type Faq = (typeof faqs)[number];
 
 export const scienceCards = [
   {
@@ -124,6 +158,76 @@ export const scienceCards = [
 ] as const;
 
 export const magnesiumForms = scienceCards;
+
+export const industryProblems = [
+  {
+    number: "01",
+    title: "Hidden doses",
+    copy: "Proprietary blends group ingredients together, so you never see how many milligrams of anything you actually took.",
+  },
+  {
+    number: "02",
+    title: "Melatonin grogginess",
+    copy: "Hormone-based sleep aids can leave the next morning foggy. Night Recovery is built for calm without melatonin.",
+  },
+  {
+    number: "03",
+    title: "Messy prep",
+    copy: "Powders mean shakers, mixing, and guesswork. A single chewable tablet is a measured dose, ready anywhere.",
+  },
+  {
+    number: "04",
+    title: "Single-use plastic",
+    copy: "Oversized plastic tubs are hard to store and harder to reuse. Oren ships in 30-tablet glass bottles.",
+  },
+] as const;
+
+export type IndustryProblem = (typeof industryProblems)[number];
+
+export const anatomyIngredients = [
+  {
+    id: "tart-cherry",
+    title: "Tart Cherry",
+    dose: "100 mg per night tablet, 200 mg per active tablet",
+    copy: "Imported tart cherry extract, declared per tablet in both formulas, to support recovery after demanding training.",
+    illustration: "/images/science/science-tart-cherry.jpg",
+    alt: "Monochrome botanical ink illustration of tart cherries",
+    whereItWorks: "Muscle recovery pathways",
+    whatYouFeel: "Less lingering soreness after demanding training days.",
+  },
+  {
+    id: "magnesium-bisglycinate",
+    title: "Magnesium Bisglycinate",
+    dose: "150 mg / tablet (22%)",
+    copy: "Chelated magnesium bisglycinate (22%) in Night Recovery to support relaxed muscles and calm nerves in the evening.",
+    illustration: "/images/science/science-magnesium.jpg",
+    alt: "Monochrome ink illustration of chelated magnesium and muscle fiber",
+    whereItWorks: "Nerves and muscle relaxation",
+    whatYouFeel: "Muscles that unwind smoothly at night, easy on digestion.",
+  },
+  {
+    id: "ksm-66-ashwagandha",
+    title: "KSM-66 Ashwagandha",
+    dose: "100 mg (5% withanolides) + 50 mg L-theanine",
+    copy: "Standardized KSM-66 root extract paired with L-theanine in Night Recovery for a quiet, melatonin-free wind-down.",
+    illustration: "/images/science/science-calm-brain.jpg",
+    alt: "Monochrome anatomical ink illustration of a brain with calm waves",
+    whereItWorks: "Stress response and evening calm",
+    whatYouFeel: "A quieter head before sleep with clear mornings.",
+  },
+  {
+    id: "l-glutamine-micronutrients",
+    title: "L-Glutamine & Micronutrients",
+    dose: "200 mg L-glutamine + C, zinc, B6",
+    copy: "L-glutamine with vitamin C (40 mg), zinc citrate (10 mg), and vitamin B6 as P-5-P (2 mg) in Active Recovery.",
+    illustration: "/images/science/science-cell-repair.jpg",
+    alt: "Monochrome scientific ink illustration of cellular mitochondrion and repair rings",
+    whereItWorks: "Post-session cellular and immune repair",
+    whatYouFeel: "Steadier day-to-day readiness across heavy training weeks.",
+  },
+] as const;
+
+export type AnatomyIngredient = (typeof anatomyIngredients)[number];
 
 export const policyContent = {
   shipping: {

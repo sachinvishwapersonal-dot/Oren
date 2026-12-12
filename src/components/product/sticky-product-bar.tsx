@@ -28,7 +28,7 @@ export function StickyProductBar({ product }: { product: Product }) {
       <Container>
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-[var(--color-ink)] md:text-base">
+            <p className="truncate text-sm font-medium text-[var(--color-ink)] md:text-base">
               {product.title}
             </p>
             <p className="truncate text-xs text-[var(--color-graphite)]">
@@ -36,15 +36,12 @@ export function StickyProductBar({ product }: { product: Product }) {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-4">
-            <span
-              className="hidden text-xs font-semibold sm:inline"
-              style={{ color: product.accentHex }}
-            >
+            <span className="hidden rounded-[3px] bg-[#111111] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white sm:inline-flex">
               Coming soon
             </span>
             <Link
               href="/pages/contact"
-              className="flex h-11 items-center justify-center bg-[var(--color-ink)] px-5 text-sm font-semibold text-white transition-colors hover:opacity-90"
+              className="flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-5 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black"
             >
               Contact us
             </Link>

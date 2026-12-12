@@ -28,16 +28,16 @@ export default async function PolicyPage({ params }: PageProps) {
   if (!policy) notFound();
 
   return (
-    <main id="main-content" className="pt-[88px] md:pt-[96px]">
+    <main id="main-content" className="pt-28 md:pt-32">
       <section className="bg-[var(--color-paper)] py-16 md:py-24">
         <Container>
           <div className="max-w-3xl">
-            <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-6xl">{policy.title}</h1>
+            <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-6xl">{policy.title}</h1>
             <p className="mt-6 text-base leading-7 text-[var(--color-graphite)]">{policy.intro}</p>
             <div className="mt-12 border-t border-[var(--color-line)]">
               {policy.sections.map((section) => (
                 <article key={section.heading} className="border-b border-[var(--color-line)] py-8">
-                  <h2 className="text-2xl font-semibold tracking-[-0.035em]">{section.heading}</h2>
+                  <h2 className="text-2xl font-light tracking-[-0.03em]">{section.heading}</h2>
                   <p className="mt-4 text-sm leading-7 text-[var(--color-graphite)] md:text-base">{section.body}</p>
                 </article>
               ))}
