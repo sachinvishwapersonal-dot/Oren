@@ -80,7 +80,7 @@ export function ContactForm() {
         <textarea id="contact-message" name="message" required rows={5} className="mt-2 w-full rounded-[3px] border border-[var(--color-line)] bg-[var(--color-paper)] p-4 text-sm outline-none focus:border-[var(--color-ink)]" />
       </div>
       {status === "error" ? <p className="mt-4 text-sm text-[var(--color-signal)]">Complete the required fields and try again.</p> : null}
-      <button type="submit" disabled={status === "submitting"} className="mt-6 h-[46px] w-full rounded-[3px] bg-[#111111] text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black disabled:opacity-60">
+      <button type="submit" disabled={status === "submitting"} className="mt-6 h-[46px] w-full rounded-[3px] bg-ink text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black disabled:opacity-60">
         {status === "submitting" ? "Sending..." : "Send message"}
       </button>
     </form>

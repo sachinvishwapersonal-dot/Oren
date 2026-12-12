@@ -37,16 +37,20 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-7xl">
-                Recovery you can check.
+                Recovery, with the numbers shown.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/70">
                 Oren makes chewable recovery tablets in glass bottles with clear milligram disclosures, standardised extracts, and honest guidance on when to use them.
               </p>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden border border-white/15 bg-[var(--color-mist)] text-[var(--color-ink)]">
-              <div className="relative flex h-full flex-col justify-between p-7 md:p-10">
-                <p className="text-7xl font-semibold tracking-[-0.08em] md:text-9xl">OREN</p>
-              </div>
+            <div className="relative aspect-[4/3] overflow-hidden border border-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero/hero-dual-bottles-1280.webp"
+                alt="Both Oren glass bottles, Night Recovery Capsule and Active Recovery"
+                loading="eager"
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </Container>
@@ -115,13 +119,13 @@ export default function AboutPage() {
           </div>
           <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-[var(--color-line)] pt-10 md:flex-row md:items-center">
             <h2 className="max-w-2xl text-3xl font-light leading-[1.08] tracking-[-0.03em] md:text-4xl">
-              Explore the range.
+              Both formulas, in glass bottles.
             </h2>
             <Link
               href="/collections/all-products"
-              className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em]"
+              className="inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.12em]"
             >
-              Shop the range <ArrowIcon size={16} />
+              Shop all products <ArrowIcon size={16} />
             </Link>
           </div>
           <ButtonLink href="/pages/contact" className="mt-8">

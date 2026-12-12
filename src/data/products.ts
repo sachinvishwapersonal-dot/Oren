@@ -24,7 +24,6 @@ export type Product = {
   subtitle: string;
   oneLineLabel: string;
   whenToUseTag: string;
-  accentHex: string;
   productType: "Chewable tablets";
   packaging: "Glass bottle";
   price: number;
@@ -71,48 +70,47 @@ export const products: Product[] = [
     oneLineLabel:
       "100 mg Tart Cherry, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5%), and 50 mg L-Theanine. Zero melatonin.",
     whenToUseTag: "Bedside evening routine",
-    accentHex: "#B3263E",
     productType: "Chewable tablets",
     packaging: "Glass bottle",
     price: 0,
 
     available: false,
     tone: "mint",
-    image: "/images/products/night-recovery-bottle.jpg",
-    hoverImage: "/images/lifestyle/lifestyle-recovery.jpg",
+    image: "/images/products/night-recovery-bottle-1024.webp",
+    hoverImage: "/images/lifestyle/lifestyle-recovery-1200.webp",
     gallery: [
       {
         id: "night-pack",
         type: "image",
         label: "Glass bottle",
-        src: "/images/products/night-recovery-bottle.jpg",
+        src: "/images/products/night-recovery-bottle-1024.webp",
         alt: "Night Recovery Capsule chewable tablets glass bottle",
       },
       {
         id: "night-lifestyle",
         type: "image",
         label: "Bedside table",
-        src: "/images/lifestyle/lifestyle-recovery.jpg",
+        src: "/images/lifestyle/lifestyle-recovery-1200.webp",
         alt: "Night Recovery bottle on a bedside table next to a fitness watch",
       },
       {
         id: "night-system",
         type: "image",
         label: "Both bottles",
-        src: "/images/hero/hero-dual-bottles.jpg",
+        src: "/images/hero/hero-dual-bottles-1280.webp",
         alt: "Oren Night Recovery and Active Recovery glass bottles alongside a fitness tracker",
       },
       {
         id: "night-science",
         type: "image",
         label: "Tart Cherry",
-        src: "/images/science/science-tart-cherry.jpg",
+        src: "/images/science/science-tart-cherry-1024.webp",
         alt: "Botanical ink illustration of Tart Cherry",
       },
     ],
     servingWeight: "400 mg actives",
     servings: 30,
-    keyDose: "150 mg Magnesium Bisglycinate, 100 mg KSM-66, 100 mg Tart Cherry",
+    keyDose: "100 mg Tart Cherry, 150 mg Magnesium Bisglycinate, 100 mg KSM-66, 50 mg L-Theanine",
     keyStats: [
       { label: "Magnesium Bisglycinate 22%", value: "150 mg" },
       { label: "KSM-66 Ashwagandha (5%)", value: "100 mg" },
@@ -173,48 +171,47 @@ export const products: Product[] = [
     oneLineLabel:
       "200 mg Tart Cherry, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc Citrate, and 2 mg Vitamin B6 (P-5-P).",
     whenToUseTag: "Gym bag post-training routine",
-    accentHex: "#1B4332",
     productType: "Chewable tablets",
     packaging: "Glass bottle",
     price: 0,
 
     available: false,
     tone: "lilac",
-    image: "/images/products/active-recovery-bottle.jpg",
-    hoverImage: "/images/lifestyle/active-lifestyle.jpg",
+    image: "/images/products/active-recovery-bottle-1024.webp",
+    hoverImage: "/images/lifestyle/active-lifestyle-1200.webp",
     gallery: [
       {
         id: "active-pack",
         type: "image",
         label: "Glass bottle",
-        src: "/images/products/active-recovery-bottle.jpg",
+        src: "/images/products/active-recovery-bottle-1024.webp",
         alt: "Active Recovery chewable tablets glass bottle",
       },
       {
         id: "active-lifestyle",
         type: "image",
         label: "Gym bag",
-        src: "/images/lifestyle/active-lifestyle.jpg",
+        src: "/images/lifestyle/active-lifestyle-1200.webp",
         alt: "Active Recovery glass bottle beside a black gym pouch and sports watch",
       },
       {
         id: "active-system",
         type: "image",
         label: "Both bottles",
-        src: "/images/hero/hero-dual-bottles.jpg",
+        src: "/images/hero/hero-dual-bottles-1280.webp",
         alt: "Oren Night Recovery and Active Recovery glass bottles alongside a fitness tracker",
       },
       {
         id: "active-science",
         type: "image",
         label: "Cell repair",
-        src: "/images/science/science-cell-repair.jpg",
+        src: "/images/science/science-cell-repair-1024.webp",
         alt: "Scientific ink illustration of cellular recovery",
       },
     ],
     servingWeight: "452 mg actives",
     servings: 30,
-    keyDose: "200 mg Tart Cherry, 200 mg L-Glutamine, Vitamin C, Zinc and B6",
+    keyDose: "200 mg Tart Cherry, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc, 2 mg B6",
     keyStats: [
       { label: "Tart Cherry Extract", value: "200 mg" },
       { label: "L-Glutamine", value: "200 mg" },
@@ -281,7 +278,7 @@ export const collections: Collection[] = [
     title: "Night Recovery",
     eyebrow: "",
     description:
-      "100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides), and 50 mg L-Theanine in a glass bottle.",
+      "100 mg Tart Cherry Extract, 150 mg Magnesium Bisglycinate 22%, 100 mg KSM-66 Ashwagandha (5% Withanolides), and 50 mg L-Theanine per chewable tablet, in a glass bottle.",
     products: ["night-recovery"],
     tone: "mint",
   },
@@ -299,7 +296,7 @@ export const collections: Collection[] = [
     title: "Active Recovery",
     eyebrow: "",
     description:
-      "200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (P-5-P) in a glass bottle.",
+      "200 mg Tart Cherry Extract, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc (as Zinc Citrate), and 2 mg Vitamin B6 (P-5-P) per chewable tablet, in a glass bottle.",
     products: ["active-recovery"],
     tone: "lilac",
   },
@@ -342,7 +339,7 @@ export const exploreSystemRows: ExploreSystemRow[] = [
       "Melatonin-free nights",
     ],
     dosageUnit: "Mg/Tab",
-    image: "/images/products/night-recovery-bottle.jpg",
+    image: "/images/products/night-recovery-bottle-1024.webp",
     imageAlt: "Night Recovery Capsule chewable tablets glass bottle",
     href: "/products/night-recovery",
   },
@@ -366,7 +363,7 @@ export const exploreSystemRows: ExploreSystemRow[] = [
       "No shaker needed",
     ],
     dosageUnit: "Mg/Tablet",
-    image: "/images/products/active-recovery-bottle.jpg",
+    image: "/images/products/active-recovery-bottle-1024.webp",
     imageAlt: "Active Recovery chewable tablets glass bottle",
     href: "/products/active-recovery",
   },

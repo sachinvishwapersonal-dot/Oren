@@ -16,7 +16,7 @@ export function ProductGallery({ product }: { product: Product }) {
         aria-label={`${product.title}, ${activeItem.label}`}
         className="relative isolate aspect-square overflow-hidden border border-[var(--color-line)] bg-white"
       >
-        <div className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[#111111]" />
+        <div className="absolute inset-x-0 top-0 z-10 h-[3px] bg-ink" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={activeItem.src}
@@ -56,8 +56,8 @@ export function ProductGallery({ product }: { product: Product }) {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="bg-white px-2 py-1.5">
-                <p className="truncate text-[11px] font-medium text-[var(--color-ink)]">
+              <div className="hidden bg-white px-2 py-1.5 md:block">
+                <p className="truncate text-[12px] font-medium text-[var(--color-ink)]">
                   {item.label}
                 </p>
               </div>

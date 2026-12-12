@@ -38,6 +38,41 @@ export const navigation = {
   ],
 } as const;
 
+/** Homepage block identifiers, in page order. Labels live in `sectionEyebrows`. */
+export type BlockId =
+  | "hero"
+  | "ritual"
+  | "range"
+  | "trust"
+  | "spotlight"
+  | "explore"
+  | "supporting"
+  | "intervention"
+  | "story"
+  | "problem"
+  | "anatomy"
+  | "science"
+  | "faq"
+  | "closing";
+
+/** Mono `▪ LABEL` eyebrow for each homepage block (1–3 words, Oren wording). */
+export const sectionEyebrows: Record<BlockId, string> = {
+  hero: "CHEWABLE RECOVERY",
+  ritual: "DAILY ROUTINE",
+  range: "BOTH FORMULAS",
+  trust: "FULL DISCLOSURE",
+  spotlight: "EVENING FORMULA",
+  explore: "FORMULA BREAKDOWN",
+  supporting: "AFTER TRAINING",
+  intervention: "THE FULL ROUTINE",
+  story: "IN DAILY LIFE",
+  problem: "RECOVERY GAPS",
+  anatomy: "INGREDIENT BY INGREDIENT",
+  science: "WHY THESE INGREDIENTS",
+  faq: "QUESTIONS, ANSWERED",
+  closing: "BEGIN HERE",
+};
+
 export const trustPoints = [
   { title: "Imported Tart Cherry", detail: "In both formulas", icon: "cherry" },
   { title: "Zero Melatonin", detail: "No next-day grogginess", icon: "moon" },
@@ -103,12 +138,12 @@ export const faqs = [
   {
     question: "When will both products launch?",
     answer:
-      "Night Recovery Capsule and Active Recovery are currently in pre-launch preparation and marked Coming soon. Reach out on the Contact page for launch updates.",
+      "Night Recovery Capsule and Active Recovery chewable tablets are currently in pre-launch preparation and marked Coming soon. Reach out on the Contact page for launch updates.",
   },
   {
     question: "Can I buy them yet?",
     answer:
-      "Not yet. Both products are shown as Coming soon with no pricing while final labels are completed. Contact us or join the newsletter to hear about launch availability.",
+      "Not yet. Both products are shown with no pricing while final labels are completed. Contact us or join the newsletter to hear about launch availability.",
   },
 ] as const;
 
@@ -120,7 +155,7 @@ export const scienceCards = [
     dose: "100 to 200 mg per tablet",
     title: "Tart Cherry Extract",
     copy: "Imported polyphenol fruit extract that helps ease post-training muscle stress.",
-    illustration: "/images/science/science-tart-cherry.jpg",
+    illustration: "/images/science/science-tart-cherry-1024.webp",
     alt: "Monochrome botanical ink illustration of tart cherries",
     whereItWorks: "Muscle recovery pathways",
     whatYouFeel: "Less lingering soreness after demanding training days.",
@@ -130,7 +165,7 @@ export const scienceCards = [
     dose: "150 mg per tablet (22%)",
     title: "Magnesium Bisglycinate",
     copy: "Gentle chelated magnesium that supports relaxed muscles and calm nerves without stomach upset.",
-    illustration: "/images/science/science-magnesium.jpg",
+    illustration: "/images/science/science-magnesium-1024.webp",
     alt: "Monochrome ink illustration of chelated magnesium and muscle fiber",
     whereItWorks: "Nerves and muscle relaxation",
     whatYouFeel: "Muscles that unwind smoothly at night, easy on digestion.",
@@ -140,7 +175,7 @@ export const scienceCards = [
     dose: "100 mg KSM-66 + 50 mg L-Theanine",
     title: "KSM-66 and L-Theanine",
     copy: "Quiets evening stress and prepares your mind for rest without melatonin grogginess.",
-    illustration: "/images/science/science-calm-brain.jpg",
+    illustration: "/images/science/science-calm-brain-1024.webp",
     alt: "Monochrome anatomical ink illustration of a brain with calm waves",
     whereItWorks: "Stress response and evening calm",
     whatYouFeel: "A quieter head before sleep with clear mornings.",
@@ -150,7 +185,7 @@ export const scienceCards = [
     dose: "200 mg L-Glutamine + C, Zinc, B6",
     title: "L-Glutamine and active micronutrients",
     copy: "Supports tissue repair, gut resilience, and daily recovery with Vitamin C, Zinc Citrate, and B6 (P-5-P).",
-    illustration: "/images/science/science-cell-repair.jpg",
+    illustration: "/images/science/science-cell-repair-1024.webp",
     alt: "Monochrome scientific ink illustration of cellular mitochondrion and repair rings",
     whereItWorks: "Post-session cellular and immune repair",
     whatYouFeel: "Steadier day-to-day readiness across heavy training weeks.",
@@ -190,7 +225,7 @@ export const anatomyIngredients = [
     title: "Tart Cherry",
     dose: "100 mg per night tablet, 200 mg per active tablet",
     copy: "Imported tart cherry extract, declared per tablet in both formulas, to support recovery after demanding training.",
-    illustration: "/images/science/science-tart-cherry.jpg",
+    illustration: "/images/science/science-tart-cherry-1024.webp",
     alt: "Monochrome botanical ink illustration of tart cherries",
     whereItWorks: "Muscle recovery pathways",
     whatYouFeel: "Less lingering soreness after demanding training days.",
@@ -200,7 +235,7 @@ export const anatomyIngredients = [
     title: "Magnesium Bisglycinate",
     dose: "150 mg / tablet (22%)",
     copy: "Chelated magnesium bisglycinate (22%) in Night Recovery to support relaxed muscles and calm nerves in the evening.",
-    illustration: "/images/science/science-magnesium.jpg",
+    illustration: "/images/science/science-magnesium-1024.webp",
     alt: "Monochrome ink illustration of chelated magnesium and muscle fiber",
     whereItWorks: "Nerves and muscle relaxation",
     whatYouFeel: "Muscles that unwind smoothly at night, easy on digestion.",
@@ -210,7 +245,7 @@ export const anatomyIngredients = [
     title: "KSM-66 Ashwagandha",
     dose: "100 mg (5% withanolides) + 50 mg L-theanine",
     copy: "Standardized KSM-66 root extract paired with L-theanine in Night Recovery for a quiet, melatonin-free wind-down.",
-    illustration: "/images/science/science-calm-brain.jpg",
+    illustration: "/images/science/science-calm-brain-1024.webp",
     alt: "Monochrome anatomical ink illustration of a brain with calm waves",
     whereItWorks: "Stress response and evening calm",
     whatYouFeel: "A quieter head before sleep with clear mornings.",
@@ -220,7 +255,7 @@ export const anatomyIngredients = [
     title: "L-Glutamine & Micronutrients",
     dose: "200 mg L-glutamine + C, zinc, B6",
     copy: "L-glutamine with vitamin C (40 mg), zinc citrate (10 mg), and vitamin B6 as P-5-P (2 mg) in Active Recovery.",
-    illustration: "/images/science/science-cell-repair.jpg",
+    illustration: "/images/science/science-cell-repair-1024.webp",
     alt: "Monochrome scientific ink illustration of cellular mitochondrion and repair rings",
     whereItWorks: "Post-session cellular and immune repair",
     whatYouFeel: "Steadier day-to-day readiness across heavy training weeks.",

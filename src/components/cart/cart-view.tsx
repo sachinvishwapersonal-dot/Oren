@@ -27,7 +27,7 @@ export function CartView() {
     return (
       <Container>
         <div className="rounded-[6px] border border-[var(--color-line)] bg-white px-6 py-20 text-center">
-          <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--color-graphite)]">
+          <p className="font-mono text-[12px] tracking-[0.14em] text-[var(--color-graphite)]">
             YOUR CART IS EMPTY
           </p>
           <h2 className="mt-5 text-4xl font-semibold tracking-[-0.05em]">
@@ -144,7 +144,7 @@ export function CartView() {
 
           {missingProducts.length > 0 ? (
             <div className="mt-8 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-mist)] p-6">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-graphite)]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-graphite)]">
                 Complete the daily routine
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -189,12 +189,6 @@ export function CartView() {
               <span className="text-[var(--color-graphite)]">Launch status</span>
               <span>Pre-launch showcase</span>
             </div>
-          </div>
-          <div className="flex items-center justify-between pt-5">
-            <span className="text-sm">Ordering</span>
-            <span className="font-mono text-sm font-semibold uppercase tracking-[0.08em] text-[var(--color-signal)]">
-              Coming soon
-            </span>
           </div>
           <button
             type="button"

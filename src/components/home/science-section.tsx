@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { scienceCards } from "@/data/site";
-import { Container } from "@/components/ui/primitives";
+import { scienceCards, sectionEyebrows } from "@/data/site";
+import { Container, Eyebrow } from "@/components/ui/primitives";
 
 const cardMeta = [
   {
@@ -15,12 +15,12 @@ const cardMeta = [
   },
   {
     kicker: "Stress response",
-    doseShort: "150mg",
+    doseShort: "100 + 50mg",
     headline: "Calm focus before sleep, without melatonin.",
   },
   {
     kicker: "Cellular repair",
-    doseShort: "252mg",
+    doseShort: "4 actives",
     headline: "Amino acid and active cofactor blend.",
   },
 ];
@@ -30,11 +30,12 @@ export function ScienceSection() {
     <section id="science" className="bg-white py-14 md:py-20">
       <Container>
         <div className="mb-8 md:mb-10">
-          <h2 className="m-0 text-[clamp(26px,4.5vw,44px)] font-light leading-[1.1] tracking-[-0.03em] text-[#111111]">
-            The science behind Oren
+          <Eyebrow className="mb-4">{sectionEyebrows.science}</Eyebrow>
+          <h2 className="m-0 text-[clamp(26px,4.5vw,44px)] font-light leading-[1.1] tracking-[-0.03em] text-ink">
+            Why each active is in there
           </h2>
-          <p className="m-0 mt-2.5 text-[14px] font-light text-[#666666] md:text-[15px]">
-            Our formulas are specific, for clear reasons.
+          <p className="m-0 mt-2.5 text-[14px] font-light text-graphite md:text-[15px]">
+            Every ingredient is declared in milligrams, per tablet.
           </p>
         </div>
 
@@ -49,9 +50,9 @@ export function ScienceSection() {
             return (
               <article
                 key={card.id}
-                className="flex flex-col overflow-hidden rounded-[14px] border border-[#E5E5E5] bg-white"
+                className="flex flex-col overflow-hidden rounded-[14px] border border-silver bg-white"
               >
-                <div className="flex aspect-[16/11] items-center justify-center bg-[#FAFAFA] p-5">
+                <div className="flex aspect-[16/11] items-center justify-center bg-paper-soft p-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={card.illustration}
@@ -63,23 +64,23 @@ export function ScienceSection() {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                    <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#757575]">
+                    <span className="text-[12px] font-normal uppercase tracking-[0.08em] text-graphite">
                       {meta.kicker}
                     </span>
-                    <span className="whitespace-nowrap text-[16px] font-light tracking-[-0.02em] text-[#111111]">
+                    <span className="whitespace-nowrap text-[16px] font-light tracking-[-0.02em] text-ink">
                       {meta.doseShort}
                     </span>
                   </div>
 
-                  <h3 className="m-0 text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-[#111111]">
+                  <h3 className="m-0 text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-ink">
                     {meta.headline}
                   </h3>
 
-                  <p className="m-0 mt-1 text-[12px] font-normal text-[#666666]">
+                  <p className="m-0 mt-1 text-[12px] font-normal text-graphite">
                     {card.title}
                   </p>
 
-                  <p className="mt-3 text-[13px] font-light leading-[1.55] text-[#555555]">
+                  <p className="mt-3 text-[13px] font-light leading-[1.55] text-graphite">
                     {card.copy}
                   </p>
                 </div>
@@ -91,7 +92,7 @@ export function ScienceSection() {
         <div className="mt-8">
           <Link
             href="/collections/all-products"
-            className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#2A2A2A]"
+            className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-ink px-7 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-ink-hover"
           >
             View full labels
           </Link>

@@ -36,12 +36,12 @@ export function StickyProductBar({ product }: { product: Product }) {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-4">
-            <span className="hidden rounded-[3px] bg-[#111111] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white sm:inline-flex">
+            <span className="hidden rounded-[3px] bg-ink px-2.5 py-1 text-[12px] font-medium uppercase tracking-[0.12em] text-white sm:inline-flex">
               Coming soon
             </span>
             <Link
               href="/pages/contact"
-              className="flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-5 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black"
+              className="flex h-[42px] items-center justify-center rounded-[3px] bg-ink px-5 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-black"
             >
               Contact us
             </Link>

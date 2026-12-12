@@ -69,7 +69,7 @@ export default async function CollectionPage({ params }: PageProps) {
             <div>
               <h1 className="text-balance text-5xl font-light leading-[1.08] tracking-[-0.03em] md:text-7xl">{collection.title}</h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/60">{collection.description}</p>
-              <p className="mt-6 inline-flex rounded-[3px] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#111111]">
+              <p className="mt-6 inline-flex rounded-[3px] bg-white px-3 py-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
                 Coming soon
               </p>
             </div>
@@ -90,7 +90,7 @@ export default async function CollectionPage({ params }: PageProps) {
                 key={tab.href}
                 href={tab.href}
                 aria-current={tab.href === `/collections/${collection.handle}` ? "page" : undefined}
-                className={`shrink-0 rounded-[3px] border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                className={`shrink-0 rounded-[3px] border px-4 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors ${
                   tab.href === `/collections/${collection.handle}`
                     ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
                     : "border-[var(--color-line)] text-[var(--color-graphite)] hover:border-[var(--color-ink)]/40 hover:text-[var(--color-ink)]"
@@ -114,7 +114,7 @@ export default async function CollectionPage({ params }: PageProps) {
           ) : (
             <div className="rounded-[3px] border border-[var(--color-line)] bg-white p-10 text-center">
               <h2 className="text-2xl font-light tracking-[-0.03em]">This collection is being prepared.</h2>
-              <p className="mt-3 text-sm text-[var(--color-graphite)]">Explore the full range in the meantime.</p>
+              <p className="mt-3 text-sm text-[var(--color-graphite)]">See all products in the meantime.</p>
               <ButtonLink href="/collections/all-products" className="mt-6">Shop all products</ButtonLink>
             </div>
           )}

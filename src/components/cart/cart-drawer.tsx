@@ -194,7 +194,7 @@ export function CartDrawer() {
 
               {missingProducts.length > 0 ? (
                 <div className="my-5 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-mist)] p-4">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-graphite)]">
+                  <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--color-graphite)]">
                     Complete the daily routine
                   </p>
                   {missingProducts.map((companion) => (
@@ -213,7 +213,7 @@ export function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => addItem(companion.id, 1, "once")}
-                        className="button-shape shrink-0 bg-[var(--color-ink)] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--color-signal)]"
+                        className="button-shape shrink-0 bg-[var(--color-ink)] px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--color-signal)]"
                       >
                         + Add
                       </button>

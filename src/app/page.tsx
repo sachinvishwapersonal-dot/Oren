@@ -14,9 +14,9 @@ import { StoryFeature } from "@/components/home/story-feature";
 import { SupportingFormula } from "@/components/home/supporting-formula";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Container } from "@/components/ui/primitives";
+import { Container, Eyebrow } from "@/components/ui/primitives";
 import { getProduct } from "@/data/products";
-import { faqs } from "@/data/site";
+import { faqs, sectionEyebrows } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Recovery you can check",
@@ -49,20 +49,21 @@ export default function HomePage() {
       {/* Block 2: Daily ritual gallery strip */}
       <LifestyleStrip />
 
-      {/* Block 3: Introducing the Oren System */}
+      {/* Block 3: The range */}
       <section id="range" className="bg-white pb-8 pt-10 md:pb-12 md:pt-14">
         <Container>
           <div className="mb-7 md:mb-9">
-            <h2 className="m-0 text-[clamp(26px,4.5vw,42px)] font-light leading-[1.1] tracking-[-0.03em] text-[#111111]">
-              Introducing the Oren System
+            <Eyebrow className="mb-4">{sectionEyebrows.range}</Eyebrow>
+            <h2 className="m-0 text-[clamp(26px,4.5vw,42px)] font-light leading-[1.1] tracking-[-0.03em] text-ink">
+              Two formulas. One routine.
             </h2>
-            <p className="mt-3 max-w-[40ch] text-[17px] font-light leading-[1.32] text-[#111111] md:text-[20px]">
-              Two chewable formulas in glass bottles, because evening rest and active sessions ask for different inputs.
+            <p className="mt-3 max-w-[40ch] text-[17px] font-light leading-[1.32] text-ink md:text-[20px]">
+              One chewable for the evening, one for after training. Both in glass bottles, both fully labelled.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
-            {[nightRecovery, activeRecovery].map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index === 0} />
+            {[nightRecovery, activeRecovery].map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </Container>

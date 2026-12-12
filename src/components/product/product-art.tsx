@@ -30,8 +30,9 @@ export function ProductArt({
         className="h-full w-full object-cover"
       />
       <div
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ backgroundColor: product.accentHex }}
+        className={`absolute inset-x-0 top-0 h-1 ${
+          product.id === "night-recovery" ? "bg-accent-night" : "bg-accent-active"
+        }`}
       />
     </div>
   );

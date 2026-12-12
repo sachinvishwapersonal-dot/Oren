@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { interventionBenefits } from "@/data/site";
-import { Container } from "@/components/ui/primitives";
+import { interventionBenefits, sectionEyebrows } from "@/data/site";
+import { Container, Eyebrow } from "@/components/ui/primitives";
 
 const bottleCallouts = [
   {
@@ -25,15 +25,16 @@ export function InterventionSection() {
     >
       <Container>
         <div className="mx-auto flex max-w-[820px] flex-col items-center text-center">
-          <h2 className="m-0 max-w-[14ch] text-balance text-[clamp(28px,4.5vw,48px)] font-light leading-[1.08] tracking-[-0.03em] text-[#111111]">
-            Our solution to restore balance
+          <Eyebrow className="mb-4">{sectionEyebrows.intervention}</Eyebrow>
+          <h2 className="m-0 max-w-[22ch] text-balance text-[clamp(28px,4.5vw,48px)] font-light leading-[1.08] tracking-[-0.03em] text-ink">
+            Rest after dark. Repair after training.
           </h2>
 
-          <div className="mt-8 w-full max-w-[680px] overflow-hidden rounded-[6px] bg-[#F2F2F2] md:mt-10">
+          <div className="mt-8 w-full max-w-[680px] overflow-hidden rounded-[6px] bg-mist md:mt-10">
             <div className="aspect-[16/10] w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero/hero-dual-bottles.jpg"
+                src="/images/hero/hero-dual-bottles-1280.webp"
                 alt="Oren Night Recovery Capsule and Active Recovery frosted glass bottles side by side"
                 loading="lazy"
                 className="h-full w-full object-cover"
@@ -48,42 +49,42 @@ export function InterventionSection() {
                 href={`/products/${item.handle}`}
                 className="group flex flex-col items-center text-center"
               >
-                <p className="m-0 text-[13px] font-medium text-[#111111] group-hover:opacity-70">
+                <p className="m-0 text-[13px] font-medium text-ink group-hover:opacity-70">
                   {item.name}
                 </p>
-                <p className="m-0 mt-1 text-[13px] font-light text-[#111111]">
+                <p className="m-0 mt-1 text-[13px] font-light text-ink">
                   {item.role}
                 </p>
-                <p className="m-0 mt-0.5 text-[12px] font-normal text-[#666666]">
+                <p className="m-0 mt-0.5 text-[12px] font-normal text-graphite">
                   {item.spec}
                 </p>
               </Link>
             ))}
           </div>
 
-          <div aria-hidden="true" className="mt-12 h-px w-full max-w-[760px] bg-[#DEDEDE]" />
+          <div aria-hidden="true" className="mt-12 h-px w-full max-w-[760px] bg-line" />
 
           <div className="mt-10 grid w-full max-w-[760px] grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 md:gap-x-10">
             {interventionBenefits.map((benefit) => (
               <div key={benefit.title} className="flex flex-col items-center">
-                <p className="m-0 text-[17px] font-light leading-[1.2] tracking-[-0.02em] text-[#111111] md:text-[20px]">
+                <p className="m-0 text-[17px] font-light leading-[1.2] tracking-[-0.02em] text-ink md:text-[20px]">
                   {benefit.title}
                 </p>
-                <p className="m-0 mt-1.5 text-[12px] font-normal leading-[1.45] text-[#666666]">
+                <p className="m-0 mt-1.5 text-[12px] font-normal leading-[1.45] text-graphite">
                   {benefit.detail}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="m-0 mt-10 text-[13px] font-light text-[#666666]">
+          <p className="m-0 mt-10 text-[13px] font-light text-graphite">
             Every milligram declared per tablet. Zero proprietary blends.
           </p>
 
           <div className="mt-5">
             <Link
               href="/collections/all-products"
-              className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-8 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#2A2A2A]"
+              className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-ink px-8 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-ink-hover"
             >
               Explore both formulas
             </Link>

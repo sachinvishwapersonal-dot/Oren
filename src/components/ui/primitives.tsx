@@ -48,16 +48,23 @@ export function ButtonLink({
 export function Eyebrow({
   children,
   light = false,
+  className = "",
 }: {
   children: ReactNode;
   light?: boolean;
+  className?: string;
 }) {
+  // Section marker: solid square + JetBrains Mono uppercase label (Brand Guidelines v0.1 §4).
   return (
     <p
-      className={`text-xs font-normal tracking-wide ${
-        light ? "text-white/70" : "text-[#666666]"
-      }`}
+      className={`m-0 inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] ${
+        light ? "text-white/75" : "text-[var(--color-ink)]"
+      } ${className}`}
     >
+      <span
+        aria-hidden="true"
+        className={`inline-block h-[7px] w-[7px] shrink-0 rounded-[1.5px] ${light ? "bg-white" : "bg-[var(--color-ink)]"}`}
+      />
       {children}
     </p>
   );
@@ -115,7 +122,7 @@ export function Badge({
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-wide ${tones[tone]}`}
+      className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[12px] font-medium tracking-wide ${tones[tone]}`}
     >
       {children}
     </span>

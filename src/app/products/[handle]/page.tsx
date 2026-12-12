@@ -53,7 +53,7 @@ const pdpBenefits = [
   { label: "Full milligram label", Icon: ShieldCheckIcon },
   { label: "Chewable tablets", Icon: BoltIcon },
   { label: "Glass bottle", Icon: BottleIcon },
-  { label: "Batch lab tested", Icon: FlaskIcon },
+  { label: "No proprietary blends", Icon: FlaskIcon },
 ];
 
 export default async function ProductPage({ params }: PageProps) {
@@ -131,9 +131,6 @@ export default async function ProductPage({ params }: PageProps) {
                 {product.subtitle}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center rounded-[3px] bg-[#111111] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white">
-                  Coming soon
-                </span>
                 <span className="text-sm text-[var(--color-graphite)]">
                   {product.servings} chewable tablets in a glass bottle
                 </span>
@@ -215,7 +212,7 @@ export default async function ProductPage({ params }: PageProps) {
                   </p>
                 </div>
               ))}
-              <div className="rounded-[3px] bg-[#111111] p-6 text-white">
+              <div className="rounded-[3px] bg-ink p-6 text-white">
                 <p className="text-xs text-white/90">Tablets per bottle</p>
                 <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
                   {product.servings}
@@ -359,7 +356,7 @@ export default async function ProductPage({ params }: PageProps) {
 
       <section className="bg-[var(--color-mist)] py-20 md:py-28">
         <Container>
-          <SectionHeading title="Compare both formulas." />
+          <SectionHeading title="Compare both formulas." copy="Both formulas are in pre-launch preparation." />
           <div
             className="mt-10 overflow-x-auto border border-[var(--color-line)] bg-white"
             role="region"
@@ -372,7 +369,6 @@ export default async function ProductPage({ params }: PageProps) {
                   <th className="p-5 font-semibold">Product</th>
                   <th className="p-5 font-semibold">Format</th>
                   <th className="p-5 font-semibold">Key actives per tablet</th>
-                  <th className="p-5 font-semibold">Status</th>
                   <th className="p-5 font-semibold">Best for</th>
                 </tr>
               </thead>
@@ -389,9 +385,6 @@ export default async function ProductPage({ params }: PageProps) {
                       {item.productType}, {item.packaging.toLowerCase()}
                     </td>
                     <td className="p-5">{item.keyDose}</td>
-                    <td className="p-5 text-xs font-semibold text-[#111111]">
-                      Coming soon
-                    </td>
                     <td className="p-5 text-[var(--color-graphite)]">
                       {item.useCases[0]}
                     </td>

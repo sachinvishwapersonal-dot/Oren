@@ -92,7 +92,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           Enter a valid email address.
         </p>
       ) : (
-        <p className="mt-3 text-[11px] leading-5 text-[var(--color-graphite)]">
+        <p className="mt-3 text-[12px] leading-5 text-[var(--color-graphite)]">
           By subscribing you agree to our Privacy Policy.
         </p>
       )}

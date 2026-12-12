@@ -13,6 +13,9 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [overDarkHero, setOverDarkHero] = useState(isHome);
+  // Solid strip behind the header once it leaves the hero (home) or the page top (inner pages),
+  // so the wordmark never collides with section headings or vanishes on dark blocks.
+  const [solid, setSolid] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const searchDialogRef = useRef<HTMLDivElement>(null);
@@ -25,20 +28,16 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHome) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- light pages always use dark wordmark
-      setOverDarkHero(false);
-      return;
-    }
-
     function updateTone() {
-      const hero = document.getElementById("hero-section");
-      if (!hero) {
-        setOverDarkHero(window.scrollY < 480);
+      if (!isHome) {
+        setOverDarkHero(false);
+        setSolid(window.scrollY > 8);
         return;
       }
-      const rect = hero.getBoundingClientRect();
-      setOverDarkHero(rect.bottom > 84);
+      const hero = document.getElementById("hero-section");
+      const overHero = hero ? hero.getBoundingClientRect().bottom > 84 : window.scrollY < 480;
+      setOverDarkHero(overHero);
+      setSolid(!overHero);
     }
 
     updateTone();
@@ -116,21 +115,27 @@ export function SiteHeader() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-[90]">
-        <Container>
-          <div className="flex items-center justify-between gap-4 pt-4 md:pt-5">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 border-b border-[var(--color-line)] bg-white/85 backdrop-blur-md transition-opacity duration-300 ${
+            solid && !menuOpen ? "pointer-events-auto opacity-100" : "opacity-0"
+          }`}
+        />
+        <Container className="relative">
+          <div className="flex items-center justify-between gap-4 pb-3 pt-4 md:pb-4 md:pt-5">
             <Link
               href="/"
-              className={`pointer-events-auto inline-flex items-center gap-2.5 text-[18px] font-normal tracking-[0.26em] transition-colors duration-300 md:text-[20px] ${
+              className={`pointer-events-auto font-wordmark inline-flex items-center gap-2.5 text-[16px] transition-colors duration-300 md:text-[18px] ${
                 lightWordmark
                   ? "text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]"
-                  : "text-[#111111]"
+                  : "text-ink"
               }`}
               aria-label={`${siteConfig.name} home`}
             >
               <span
                 aria-hidden="true"
                 className={`inline-block h-[11px] w-[22px] rounded-full border-[1.5px] transition-colors duration-300 ${
-                  lightWordmark ? "border-white" : "border-[#111111]"
+                  lightWordmark ? "border-white" : "border-ink"
                 }`}
               />
               <span>OREN</span>
@@ -139,8 +144,8 @@ export function SiteHeader() {
             <div
               className={`pointer-events-auto flex h-[38px] items-center gap-2 rounded-[2px] px-3 backdrop-blur-md transition-colors duration-300 md:h-[40px] md:gap-6 md:px-6 ${
                 lightWordmark
-                  ? "border border-white/15 bg-[#1B1C1E]/65 text-white"
-                  : "border border-black/5 bg-[#2B2C2F]/80 text-white"
+                  ? "border border-white/15 bg-pill-hero/65 text-white"
+                  : "border border-black/5 bg-pill/80 text-white"
               }`}
             >
               <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
@@ -151,7 +156,7 @@ export function SiteHeader() {
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`text-[11px] font-normal uppercase tracking-[0.1em] transition-opacity ${
+                      className={`text-[12px] font-normal uppercase tracking-[0.1em] transition-opacity ${
                         active
                           ? "text-white underline underline-offset-4"
                           : "text-white/90 hover:opacity-65"
@@ -177,7 +182,7 @@ export function SiteHeader() {
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setMenuOpen((value) => !value)}
-                className="flex h-7 items-center justify-center px-1.5 text-[11px] font-normal uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-65 md:hidden"
+                className="flex h-7 items-center justify-center px-1.5 text-[12px] font-normal uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-65 md:hidden"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

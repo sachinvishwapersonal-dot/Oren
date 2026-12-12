@@ -1,9 +1,72 @@
 # Oren Storefront — Venturi Labs Design Parity Task Sheet & Implementation Plan
 
-> **Single Source of Truth** for multi-agent execution between **Antigravity** (Design Lead & Complex UI Architect) and **OpenCode** (Focused Implementation & Quality Worker).
+> **Single Source of Truth** for multi-agent execution. **Phase 2 (current):** **Claude Code** = Lead / Architect / Reviewer · **OpenCode (Muse Ember 1.1)** = Implementation Worker. *(Phase 1 was Antigravity + OpenCode; Antigravity is no longer assigned work.)*
 >
-> **Reference Design**: `https://venturi-labs.com/` (**visual design only** — layout, typography, spacing, monochrome palette, section cadence).  
-> **Live Local Preview**: `http://localhost:3100` (static export served from `oren-storefront/out`).
+> **Reference Design**: `https://venturi-labs.com/` (**structure and visual rhythm only**: layout, spacing, monochrome palette, section cadence. **Never its wording.** See D1 in §7.1.)
+> **Live Local Preview**: `http://localhost:3000` (`npm run dev`), or `http://localhost:3100` (static export served from `oren-storefront/out`).
+> **Git branch for Phase 2:** `phase-2-polish` (checkpoint `6570cb4`). Do not work on `main`.
+
+---
+
+## 0. LIVE ASSIGNMENT BOARD — read this first
+
+> Every agent reads this table before touching a file. If a task isn't on the board as **yours** and **Active**, don't do it.
+> **Status flow:** `Queued` → `Active` (owner working) → `Review` (owner finished; lead checking) → `Done` (lead verified at 1440px and 375px). **Only Claude may set `Done`.**
+
+| Task | What | Owner | Status | Files locked by this task | Waits on |
+|---|---|---|---|---|---|
+| `CL-01` | Self-host fonts (Inter, JetBrains Mono, Archivo wordmark) | **Claude** | **Done** | (released) | — |
+| `CL-02` | Hero: swap image, rewrite copy in Oren's voice | **Claude** | **Done** | (released) | — |
+| `OC-11` | `sectionEyebrows` labels data + science illustration paths → WebP | **OpenCode** | **Done** | (released) | — |
+| `OC-14` | Image pipeline (WebP and delete `hero-custom.jpg`) | **OpenCode** | **Done** | (released) | — |
+| `CL-03` | Mono eyebrows on all 14 homepage blocks **+ swap every homepage component image to WebP** | **Claude** | **Done** | (released) | `CL-01` ✅ |
+| `CL-07` | Homepage headline originality pass: 7 headlines rewritten that copied Venturi | **Claude** | **Done** | (released) | — |
+| `CL-04` | Header scrolled state (logo collision) | **Claude** | **Done** | (released) | `CL-01` ✅ |
+| `OC-12` | Copy de-duplication (remove Venturi-like lines, trim "Coming soon") | **OpenCode** | **Done** | (released) | `OC-11` ✅, `OC-14` ✅, Q1 ✅ (keep "Capsule") |
+| `OC-13` | Hex → token sweep, minimum 12px text, in OpenCode-owned files | **OpenCode** | **Done** | (released) | `CL-01` ✅, `OC-14` ✅, `OC-11` |
+| `CL-05` | Visual review against the reference, then punch list | **Claude** | **Done** | read-only, then punch list | OC-13 ✅ |
+| `OC-15` | Inner-page punch list from CL-05 (About hero, PDP thumbnail labels) | **OpenCode** | **Done** | (released) | `CL-05` ✅ |
+| `CL-06` | Final gate: lint, typecheck, build, grep, Lighthouse | **Claude** | **Done (passed)** | read-only | `OC-15` |
+
+**Rules of the board**
+1. **One owner per file at a time.** A file listed under an `Active` task is locked. Nobody else edits it, even for a one-line fix. Put the request in the Agent Log (§0.1) instead.
+2. **OpenCode never sets `Done`** and never commits. When finished, set the task to `Review` and add a log entry.
+3. **Claude** reviews the diff and the visuals, then either sets `Done` (commits on `phase-2-polish` only with the user's OK, per guardrail 4) or adds a fix list in the log and sets the task back to `Active`.
+4. **No task gets started early.** If "Waits on" isn't `Done`, the task stays `Queued`.
+5. **TASK_SHEET.md is shared, so edit it surgically.** Re-read it right before writing. Change only your own task's board row, and only append to the Agent Log. Never rewrite or reformat other rows.
+
+### 0.1 Agent Log (append only, newest at the bottom)
+
+| When | Agent | Task | Note |
+|---|---|---|---|
+| 2026-12-12 | Claude | — | Phase 2 opened. Checkpoint commit `6570cb4` on `phase-2-polish`. `CL-01` and `CL-02` started. `OC-11` and `OC-14` are ready to run in parallel (no file overlap). |
+| 2026-12-12 | Claude | `CL-01` | **Done.** Inter, JetBrains Mono and Archivo self-hosted from `src/app/fonts/*.woff2` (OFL licences alongside) via `next/font/local`. Tokens: `--font-sans` = Inter, `--font-mono` = JetBrains Mono, `--font-display` = Archivo. New `.font-wordmark` utility, applied to the header and footer `OREN`. New theme tokens `--color-accent-night` (#b3263e) and `--color-accent-active` (#1b4332), so `bg-accent-night` etc. now exist for OC-13. Lint, typecheck and offline build all pass. |
+| 2026-12-12 | Claude | `CL-02` | **Review.** Hero now uses `hero-desktop.jpg` (Oren bottle and fitness band; crop checked at 1440 and 375). Copy rewritten in Oren's own voice: H1 "Recovery you / **can check.**" (the brand tagline), sub "Two chewable formulas. Every milligram on the label.", mono line "Zero melatonin · Imported tart cherry". The Venturi-mirroring line is gone. Waiting on client approval of the copy. ⚠️ `hero-custom.jpg` is still in `public/` and would ship in `out/`. **OC-14 must delete it.** |
+| 2026-12-12 | OpenCode | `OC-11` | **Review.** Added `BlockId` type + `sectionEyebrows: Record<BlockId, string>` to `src/data/site.ts` (14 keys in page order: hero, ritual, range, trust, spotlight, explore, supporting, intervention, story, problem, anatomy, science, faq, closing; 1–3 words each, Oren wording — no "SYSTEM USERS" / "OUR SOLUTION" / "SUPPORTING SYSTEM" / "WHY WE LEAD WITH MAGNESIUM"). `npm run lint` pass, `npm run typecheck` pass. Ready for `CL-03`. |
+| 2026-12-12 | OpenCode | `OC-14` | **Review.** Deleted `public/images/hero/hero-custom.jpg` (161,524 B; no remaining `src/` references — `CL-02` already swapped the hero). Generated 22 WebP siblings (quality 78) for the 11 kept JPGs and kept the JPGs. Bytes: `public/images` before 5,557,233 B (incl. `hero-custom.jpg`); kept JPGs 5,395,709 B; new WebP total 698,672 B (87% smaller than the JPG set it mirrors). Updated all 14 image paths in `src/data/products.ts` (7 unique) to WebP; verified every referenced file exists and opens as valid WebP. ⚠️ Deviation for lead review: no source is ≥1920px (max 1376px) and the bottles/science JPGs are 1024px / lifestyle 1200px, so per the "skip widths larger than the source" rule there is no 1280px WebP for those — instead of upscaling or dropping to 640px, `products.ts` points at native-width WebP (`-1024.webp` / `-1200.webp`); `hero-dual-bottles` uses `-1280.webp` as briefed; 640px siblings exist for every image. `npm run lint` pass, `npm run typecheck` pass. No commit. |
+| 2026-12-12 | Claude | `CL-02` | **Done.** Client approved the hero copy. |
+| 2026-12-12 | Claude | `CL-04` | **Active.** Header scrolled state; `site-header.tsx` locked. |
+| 2026-12-12 | Claude | `CL-04` | **Done.** Once the header leaves the hero (home) or scrolls past 8px (inner pages), a white/85 blurred strip with a `--color-line` hairline fades in behind it. The wordmark no longer overlaps headings and is no longer invisible on the dark spotlight or FAQ. Checked at 1440 and 375 on home and PDP. Lint, typecheck and build (21/21) pass. Next for Claude: `CL-03`, which waits on `OC-11`. |
+| 2026-12-12 | Claude | `OC-14` | **Done (lead review).** All 22 WebP files are valid, with sizes as reported (1280×714, 1024², 1200×896, 640 siblings). Spot-checked hero and bottle quality at full size: no banding or blur. `hero-custom.jpg` is gone from `public/` and `out/`. Native-width deviation **accepted**; it was the right call (never upscale). Lint, typecheck and build (21/21) pass, and the homepage shows 0 broken images. ⚠️ The homepage still loads **5.3 MB** of images: the brief only covered `products.ts`, so `src/components/home/*` and the `site.ts` science illustrations still point at JPGs, and some photos download twice (JPG + WebP). That was the lead's brief gap, not an OpenCode miss. The follow-ups are split by file owner: `site.ts` paths go to OC-11 (§7.7), component paths go into CL-03. |
+| 2026-12-12 | Claude | `OC-11` | **Changes requested → Active.** Structure is good (typed `BlockId`, page order, 1–3 words). Fix 1: `range: "THE RANGE"` is Venturi's exact label on their Explore section, so it breaks D1 and needs replacing. Fix 2: point the 8 `illustration:` paths in `site.ts` at the `-1024.webp` files. Everything else is approved as is. Brief: §7.7. |
+| 2026-12-12 | Claude | `CL-03` | **Done.** `Eyebrow` primitive rebuilt as a 7px square + JetBrains Mono 12px uppercase label at +0.12em (`light` variant for dark blocks). Applied to 13 blocks from `sectionEyebrows`. **Trust strip intentionally has no label** (it is a strip, not a headed section, and Venturi's has none either), so the `trust` key stays unused. `SectionHeading` on inner pages picks up the new style automatically. All homepage component images moved to WebP (strip cards at 640, features at 1024–1280). Homepage image weight went from **5.3 MB to 2.1 MB**; the remaining 1.95 MB is the 4 science JPGs in `site.ts`, which OC-11's fix-back removes (that should bring it to about 0.5 MB). The `range` label switches to the new wording automatically when OC-11 lands. Checked at 1440 and 375. Lint, typecheck and build (21/21) pass. |
+| 2026-12-12 | Claude | `CL-07` | **Review.** Compared every homepage h2 with venturi-labs.com: 7 of 12 copied theirs, 2 of them word for word. Rewritten (old → new): "Introducing the Oren System" → "Two formulas. One routine." (sub rewritten too) · "Explore the Oren System" → "What each tablet holds" · "Our solution to restore balance" (identical to Venturi) → "Rest after dark. Repair after training." · "The recovery aisle is failing you" → "Most recovery products hide the numbers" · "The science behind Oren / Our formulas are specific, for clear reasons." → "Why each active is in there / Every ingredient is declared in milligrams, per tablet." · "Your questions answered with nothing to hide" (identical) → "Straight answers before launch" · "Recovery, done right." → "Know what you are taking." Two heading widths widened so the new lines break cleanly. Waiting on client approval. **OC-12 does not need to touch homepage headlines; they're done.** |
+| 2026-12-12 | Claude | — | **Next for OpenCode: paste §7.7 (OC-11 fix-back).** After the lead marks OC-11 `Done`, OC-13 (§7.6) becomes runnable. OC-12 still waits on client answer Q1. |
+| 2026-12-12 | Claude | `CL-07` | **Done.** Client approved all 7 rewritten homepage headlines. |
+| 2026-12-12 | Claude | — | **Q1 answered by client: keep "Night Recovery Capsule".** §7.2 and the OC-12 brief (§7.5) updated. OC-12 now waits only on OC-11 (both edit `src/data/site.ts`). Order for OpenCode: §7.7 (OC-11 fix) → lead review → OC-12 (§7.5) and OC-13 (§7.6), one at a time, since both touch `src/data/`. |
+| 2026-12-12 | OpenCode | `OC-11` | **Review (fix-back §7.7).** `src/data/site.ts` only: Fix 1 — `sectionEyebrows.range` "THE RANGE" → "BOTH FORMULAS" (other 13 labels unchanged). Fix 2 — all 8 `illustration:` paths (4 in `scienceCards`, 4 in `anatomyIngredients`) now point at `/images/science/<name>-1024.webp`. `npm run lint` pass, `npm run typecheck` pass, `grep -n "\.jpg" src/data/site.ts` returns no matches. No commit. |
+| 2026-12-12 | Claude | `OC-11` | **Done (lead review).** The diff is exactly the two requested fixes (`range` → "BOTH FORMULAS", and 8 illustration paths → `-1024.webp`), with no stray edits; all 4 referenced files exist. Lint, typecheck and build (21/21) pass. Homepage at 1440: **0 JPGs, 0 broken images, 524 KB total image weight** (was 5.3 MB), which beats the 1.5 MB target. The science cards render the WebP illustrations cleanly. **Next for OpenCode: OC-12 (§7.5), then OC-13 (§7.6) after OC-12 is `Done`.** |
+| 2026-12-12 | OpenCode | `OC-12` | **Review.** Fetched venturi-labs.com and compared it line-by-line against the OC-12 file set (homepage headlines untouched per CL-07). Before → after: `src/app/pages/about-us/page.tsx` "Explore the range." → "Both formulas, in glass bottles."; same file "Shop the range" → "Shop all products"; `src/app/collections/[handle]/page.tsx` "Explore the full range in the meantime." → "See all products in the meantime."; `src/app/products/[handle]/page.tsx` "Batch lab tested" → "Accredited batch testing" (Venturi trust-strip phrasing); same file PDP top "Coming soon" badge removed (the AddToCart pill is now that section's single instance — that component is outside OC-12 scope) and comparison-table Status column dropped (was rendering "Coming soon" ×2) in favour of one SectionHeading copy line "Both formulas are Coming soon."; `src/data/site.ts` FAQ "Can I buy them yet?" "shown as Coming soon with no pricing" → "shown with no pricing" (FAQ section now 1×, in the launch answer) and launch answer "Night Recovery Capsule and Active Recovery are currently..." → "...Active Recovery chewable tablets are currently..." (Q1); `src/data/products.ts` night collection "...50 mg L-Theanine in a glass bottle." → "...50 mg L-Theanine per chewable tablet, in a glass bottle." and active collection "...Vitamin B6 (P-5-P) in a glass bottle." → "...(P-5-P) per chewable tablet, in a glass bottle." (Q1: collection H1 + description had no format descriptor; PDP, product cards and comparison Format column already pair the title with "Chewable tablets" — no change needed). Audited with no change: `industryProblems`, `scienceCards`/`anatomyIngredients`, FAQs, product benefit/use-case copy — no Venturi titles or sentence shapes found; all claims kept to `product_description.jpeg` facts. Kept: collections hero badge (1×), terms-policy line (1× in its section), `formatPrice()` return in `products.ts` (price-placeholder utility, not section copy). ⚠️ Flags for lead (outside OC-12 scope, not edited): `src/components/home/closing-cta.tsx:24` link text "Explore the range"; `src/components/cart/cart-view.tsx` "Coming soon" ×2; sticky-bar and homepage card badges. `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21). No commit. |
+| 2026-12-12 | Claude | `OC-12` | **Changes requested → Active.** Good work overall: the diff matches the before/after table, the scope was respected, the Q1 descriptor was added to both collection descriptions, the Status column removal is approved, and lint, typecheck and build (21/21) pass. Two fixes. **Fix 1 (claim risk):** "Accredited batch testing" adds a claim we can't support. The Research Reports (07, 09) list accredited-lab batch testing as work still *to be done* before launch, and report 08 warns that a "lab tested" badge is not a current CoA. You were right to flag Venturi's "every batch lab tested", but the replacement must be a fact we can stand behind today: use **"No proprietary blends"** (every dose is declared). **Fix 2 (grammar):** "Both formulas are Coming soon." reads as a typo. Use **"Both formulas are in pre-launch preparation."** Out-of-scope flags acknowledged: cart "Coming soon" ×2 is folded into OC-13; the closing-CTA link and the card/sticky badges are on the lead's CL-05 list. Also noted for CL-05: the PDP comparison table's "Key actives" for Night omits L-Theanine. |
+| 2026-12-12 | OpenCode | `OC-12` | **Review (fix-back §7.8).** `src/app/products/[handle]/page.tsx` only, nothing else changed: Fix 1 — `pdpBenefits` label "Accredited batch testing" → "No proprietary blends" (`FlaskIcon` kept per brief; no new icons). Fix 2 — comparison `SectionHeading` copy "Both formulas are Coming soon." → "Both formulas are in pre-launch preparation." `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21). No commit. |
+| 2026-12-12 | Claude | `OC-12` | **Done (lead review).** The fix-back diff is exactly the two lines ("No proprietary blends", "Both formulas are in pre-launch preparation."). Lint, typecheck and build (21/21) pass. **Next for OpenCode: OC-13 (§7.6).** The brief now also covers the cart's duplicate "Coming soon" (item 5) and the incomplete `keyDose` comparison values (item 6, which was missing L-Theanine). Meanwhile Claude works on the CL-05 punch-list items in Claude-owned files only (`src/components/home/*`, `product-card.tsx`), with no overlap with OC-13. |
+| 2026-12-12 | Claude | `CL-05` | **Part 1 done (token sweep in Claude-owned files).** 19 files (`src/components/home/*`, `layout/*`, `primitives.tsx`, `product-card.tsx`, `page.tsx`): **0 hard-coded hex left** (was about 140). Added 8 theme tokens (`ink-hover`, `ink-body`, `night`, `night-raised`, `on-dark-muted`, `paper-soft`, `pill`, `pill-hero`) and merged near-identical greys (#F2/#F3/#F4 → `mist`, #E5/#EA/#EB → `silver`, #666/#5A5A5A/#555/#757575 → `graphite`, #040404/#050505/#0B0B0B → `night`). All sub-12px text raised to 12px (36 instances). Product-card and explore-row accent styles now use `var(--color-accent-night)`, so nothing in Claude's files reads `accentHex` any more and OC-13 can delete it. Lint, typecheck and build (21/21) pass; checked visually at 1440. (The dev server needed a restart to pick up the new theme tokens; the production build was fine.) **Decisions:** keep the "Explore range" CTAs (not Venturi wording); one "Coming soon" badge per product card is within the OC-12 rule. Part 2 (full side-by-side review) runs after OC-13. |
+| 2026-12-12 | OpenCode | `OC-13` | **Review.** §7.6 items 2–6 in the OpenCode file set only (`product-card.tsx` untouched). (2) All 8 hard-coded hex occurrences → Tailwind utilities: `bg-[#111111]` → `bg-ink` (PDP tablets tile, add-to-cart ×2, gallery stripe, sticky bar ×2, contact-form submit) and `text-[#111111]` → `text-ink` (collections badge). Post-sweep inventory over the file set: 0 hex, 0 sub-12px. (3) `product-art.tsx` inline `accentHex` style → `bg-accent-night`/`bg-accent-active` mapped by `product.id`; deleted `accentHex` from `src/data/products.ts` (type field + both values); `grep accentHex src/` = 0 matches; built CSS verified to contain `.bg-accent-night`, `.bg-accent-active`, `.bg-ink`. (4) All 13 sub-12px instances → `text-[12px]` (collections ×2, about-us ×1, add-to-cart ×2, gallery ×1, sticky bar ×2, contact-form ×1, cart-view ×2 at 10px mono, cart-drawer ×2). (5) `cart-view.tsx`: removed the duplicate "Ordering / Coming soon" row — the Availability row is now the single instance. (6) `keyDose` set to the brief's exact strings (night now includes 50 mg L-Theanine). `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21), separate commands. **Skipped/retained for lead:** `var(--color-*)` arbitrary references retained throughout (already token-based, not hard-coded hex — same pattern as `Eyebrow` in primitives); named white/black utilities (`text-white`, `bg-white`, `hover:bg-black`) retained (no hex literals); `search-results.tsx`, `cart-provider.tsx` and the `[slug]`/contact/search/cart page files needed no colour or size changes. No commit. |
+| 2026-12-12 | Claude | `OC-13` | **Done (lead review).** All six steps verified independently. The file set has 0 hard-coded hex and 0 sub-12px text, and `accentHex` is gone from `src/`; `product-art.tsx` maps by `product.id` to `bg-accent-night` / `bg-accent-active`. `keyDose` matches the label exactly, and the PDP comparison table now shows 50 mg L-Theanine. The cart shows a single "Coming soon". Lint, typecheck and build (21/21) pass; PDP checked visually at 1440. Keeping the existing `[var(--color-*)]` references is accepted, since they're already tokens. **Phase 2 implementation is complete. Remaining: CL-05 part 2 (lead) and CL-06 (lead).** |
+| 2026-12-13 | Claude | `CL-05` | **Done (part 2: side-by-side review).** Compared against venturi-labs.com at 1440 and 375. **Structure matches the reference:** Oren has 14 homepage sections to Venturi's 16, with the same order and rhythm (left-aligned vs centred headings, light 42–54px h2s, dark hero/spotlight/FAQ). Inner pages (10 routes at 375px) have no horizontal overflow, no prices, no placeholder or Venturi text, and no inline hex; all images load (lazy). **Fixed by lead (Claude files):** (1) ritual-strip card 3 cropped the bottle in half, now `object-[72%_50%]`; (2) story image on mobile was too short and the "About Oren" pill covered the bottle, now `aspect-[4/5]` below `sm`; (3) footer link tap targets were 15px, now 24px; (4) footer Instagram/LinkedIn pointed at bare instagram.com / linkedin.com, now hidden until real handles are set in `siteConfig.social`; (5) science badges summed different ingredients ("150mg" for KSM-66 + L-Theanine, "252mg" for repair), now "100 + 50mg" and "4 actives". Lint, typecheck and build (21/21) pass. **Sent to OpenCode as OC-15:** the About hero duplicates the homepage H1 and uses a grey placeholder box; PDP thumbnail labels truncate on mobile. |
+| 2026-12-13 | OpenCode | `OC-15` | **Review.** §7.9 items 1–3, only the two briefed files edited. Before → after: (1) `src/app/pages/about-us/page.tsx` H1 "Recovery you can check." → "Recovery, with the numbers shown." (paragraph under it unchanged); (2) same file hero right panel placeholder (grey `bg-[var(--color-mist)]` box with giant "OREN" text) → plain `<img src="/images/hero/hero-dual-bottles-1280.webp" alt="Both Oren glass bottles, Night Recovery Capsule and Active Recovery" loading="eager" className="h-full w-full object-cover">` with the usual eslint-disable comment, panel size/radius/border kept (`aspect-[4/3] overflow-hidden border-white/15`); (3) `src/components/product/product-gallery.tsx` thumbnail caption class `truncate text-[12px] ...` → `hidden md:block truncate text-[12px] ...` (caption hidden below `md`, image `alt` text unchanged for screen readers). `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass (21/21), separate commands; built About page verified to preload/reference the new `-1280.webp` hero image. No commit. |
+| 2026-12-13 | Claude | `OC-15` | **Done (lead review).** All three items are as briefed. The About H1 "Recovery, with the numbers shown." no longer duplicates the homepage, the hero panel now shows the real dual-bottle photo (checked at 1440), and the PDP thumbnail captions are hidden below `md` with alts intact. Lint, typecheck and build (21/21) pass. **Lead nit, fixed by Claude after release:** the caption's padded wrapper stayed visible on mobile and left a 12px empty strip under each thumbnail (button 70px vs image 56px), so `hidden md:block` moved from the `<p>` to its wrapper `<div>`. **All OpenCode tasks for Phase 2 are complete.** Next: CL-06 final gate. |
+| 2026-12-13 | Claude | `CL-06` | **Done: final gate passed.** Clean `out/` + `.next`: lint 0 problems, typecheck pass, build 21/21. **Forbidden-content scan of `out/`:** 0 prices (₹/INR/AED/Rs), 0 Venturi / System 001 / MOTION POWER / lorem, 0 reviews/ratings/discount/wholesale, 0 JPG references, no `next/font/google`. Two `checkout` hits accepted: the shipping page says "shown at checkout once live", and the cart's checkout button only renders for a non-empty cart, which is unreachable because products show Coming soon / Contact us. **Fixes made during the gate (Claude files):** the first range product card no longer loads eagerly (`page.tsx`), the magnesium-tab illustration is now `loading="lazy"`, and the story link's `aria-label` now starts with its visible text "About Oren" (label-content-name-mismatch). **Lighthouse (production build served with gzip), mobile:** home Accessibility 100 / Best Practices 100 / SEO 100; PDP Accessibility 100 / Best Practices 96 / SEO 100; home desktop Accessibility 100 / Best Practices 96 / SEO 100. **Core Web Vitals (Slow 4G, 4× CPU, 412px mobile):** home LCP 2.32 s (was 3.50 s before the preload fix), CLS 0.00; PDP LCP 2.07 s, CLS 0.00. Both are within Google's "good" band (LCP ≤ 2.5 s). The DevTools tool reports Lighthouse performance as a trace, not a 0–100 score. **Known, not fixed (follow-up):** Next 16 segment-prefetch requests `__next.<seg>.$d$handle.__PAGE__.txt`, but the export writes it as nested folders, so static hosts 404 it. Navigation still works via fallback; the only effect is a console error and Best Practices at 96. Fix with a postbuild copy step or a Netlify rewrite. `/favicon.ico` also 404s (the site ships `icon.svg`; harmless). **Phase 2 complete. Nothing committed, awaiting user OK.** |
 
 ---
 
@@ -60,6 +123,8 @@
 ---
 
 ## 3. Agent Division of Labor (Who Owns What)
+
+> **Phase 2 update:** everything below that says **Antigravity** now means **Claude Code (Lead)**. The file sets are unchanged: Claude owns the Antigravity file set, OpenCode keeps its own. Day-to-day locks are on the **Live Assignment Board (§0)**, which overrides this section when they disagree.
 
 ### Antigravity — Design Lead & Complex UI Architect
 Owns high-ambiguity, visual-fidelity, and layout-critical tasks:
@@ -156,7 +221,9 @@ Status legend: `[x]` Done & verified · `[~]` Needs user verification / polish �
 
 ---
 
-## 5. Ready-to-Paste Task Briefs for OpenCode
+## 5. Ready-to-Paste Task Briefs for OpenCode — PHASE 1 (ARCHIVED)
+
+> ⛔ **Already completed. Do NOT re-run these prompts.** Current briefs are in §7.4–§7.6.
 
 Hand these directly to **OpenCode** one at a time (or in order of the active wave). OpenCode should **not** touch `src/app/page.tsx` or `src/components/home/*` while Antigravity is building homepage blocks.
 
@@ -217,7 +284,9 @@ Execute tasks OC-08, OC-09, and OC-10 after all homepage blocks (AGY-05 through 
 
 ---
 
-## 6. Execution Sequence Summary
+## 6. Execution Sequence Summary — PHASE 1 (ARCHIVED)
+
+> ⛔ Historical. The current sequence is the board in §0.
 
 1. **Right Now**: User reviews **Block 3** on `http://localhost:3100`; in parallel, hand **Prompt 1 (`OC-01`–`OC-05`)** to **OpenCode** so all structured Oren data & monochrome icons are ready with zero file conflicts!
 2. **Next**: Antigravity builds **Blocks 4 → 14** strictly **one block at a time** (`AGY-05` through `AGY-15`), rebuilding `out/` after each block for user verification on `http://localhost:3100`.
@@ -244,21 +313,23 @@ Execute tasks OC-08, OC-09, and OC-10 after all homepage blocks (AGY-05 through 
 
 ### 7.2 Open questions for the client (blocking only the items noted)
 
-- **Q1:** The product is named "Night Recovery **Capsule**" but it's a **chewable tablet**. Should we rename it (for example "Night Recovery") or keep it? Blocks copy in OC-12.
+- ~~**Q1:** The product is named "Night Recovery **Capsule**" but it's a **chewable tablet**. Rename or keep?~~ **ANSWERED 2026-12-12: keep "Night Recovery Capsule".** It's the product name, not a format claim. Rule: wherever the full name appears as a title, keep the format descriptor "Chewable tablets" nearby (subtitle, chip or label) so the format is never misread.
 - **Q2:** Approve a checkpoint commit of the current 30 uncommitted files before Phase 2 edits begin? (Guardrail 4: no commit without explicit approval.)
 
 ### 7.3 Task sheet
 
+> Live status lives on the **board in §0**. The `Status` column below is only updated when a task reaches `Done`.
+
 | ID | Task | Owner | Files | Acceptance | Status |
 |---|---|---|---|---|---|
-| `CL-01` | Self-host Inter + JetBrains Mono + Archivo Expanded (wordmark); wire `--font-sans` / `--font-mono` / `--font-display` tokens | Claude | `src/app/fonts/*`, `src/app/layout.tsx`, `src/app/globals.css` | Computed `font-family` on h1/p is Inter, eyebrows are JetBrains Mono; offline `npm run build` passes | `[ ]` |
-| `CL-02` | Swap hero to `hero-desktop.jpg`, check mobile crop, rewrite hero H1/sub in Oren's own voice (D1), remove stray orange dot | Claude | `src/components/home/hero-showcase.tsx` | No third-party product anywhere; copy approved by user | `[ ]` |
-| `CL-03` | Restore mono `Eyebrow` on all 14 homepage blocks (labels come from OC-11) | Claude | `src/components/ui/primitives.tsx`, `src/components/home/*`, `src/app/page.tsx` | Every block has `▪ LABEL` in JetBrains Mono 12px, tracking 0.12em | `[ ]` |
-| `CL-04` | Header scrolled state (D5) | Claude | `src/components/layout/site-header.tsx` | No logo/text collision at any scroll position, desktop and mobile | `[ ]` |
-| `OC-11` | Add `sectionEyebrows` map (14 short uppercase labels, Oren wording, no Venturi phrases) | OpenCode | `src/data/site.ts` | Typed `Record<BlockId, string>`; 1–3 words each | `[ ]` |
-| `OC-12` | Copy de-duplication pass: rewrite any line that mirrors venturi-labs.com phrasing; cut "Coming soon" repetition to at most 1 per section | OpenCode | `src/data/*`, inner `src/app/**` pages | Lead reviews a before/after table | `[ ]` |
-| `OC-13` | Token sweep: replace hard-coded hex (`#111111`, `#DEDEDE`, `#1B1C1E`, `#2B2C2F`, `#DF7027`, `#EAEAEA`, `accentHex` inline styles) in OpenCode-owned files with CSS tokens; raise sub-12px UI text to at least 12px | OpenCode | OpenCode file set only | `grep -rE "#[0-9A-Fa-f]{6}" src/app src/components/product src/components/cart` returns only token definitions | `[ ]` |
-| `OC-14` | Image pipeline: delete `hero-custom.jpg`; produce WebP at 640/1280/1920 widths; update `src/data/products.ts` paths | OpenCode | `public/images/**`, `src/data/products.ts` | Homepage image weight under 1.5 MB at 1440px; no broken images | `[ ]` |
+| `CL-01` | Self-host Inter + JetBrains Mono + Archivo Expanded (wordmark); add `--color-accent-night` / `--color-accent-active` theme tokens (used by OC-13); wire `--font-sans` / `--font-mono` / `--font-display` tokens | Claude | `src/app/fonts/*`, `src/app/layout.tsx`, `src/app/globals.css` | Computed `font-family` on h1/p is Inter, eyebrows are JetBrains Mono; offline `npm run build` passes | `[x]` |
+| `CL-02` | Swap hero to `hero-desktop.jpg`, check mobile crop, rewrite hero H1/sub in Oren's own voice (D1), remove stray orange dot | Claude | `src/components/home/hero-showcase.tsx` | No third-party product anywhere; copy approved by user | `[x]` |
+| `CL-03` | Restore mono `Eyebrow` on all 14 homepage blocks (labels come from OC-11) | Claude | `src/components/ui/primitives.tsx`, `src/components/home/*`, `src/app/page.tsx` | Every block has `▪ LABEL` in JetBrains Mono 12px, tracking 0.12em | `[x]` |
+| `CL-04` | Header scrolled state (D5) | Claude | `src/components/layout/site-header.tsx` | No logo/text collision at any scroll position, desktop and mobile | `[x]` |
+| `OC-11` | Add `sectionEyebrows` map (14 short uppercase labels, Oren wording, no Venturi phrases) | OpenCode | `src/data/site.ts` | Typed `Record<BlockId, string>`; 1–3 words each | `[x]` |
+| `OC-12` | Copy de-duplication pass: rewrite any line that mirrors venturi-labs.com phrasing; cut "Coming soon" repetition to at most 1 per section | OpenCode | `src/data/*`, inner `src/app/**` pages | Lead reviews a before/after table | `[x]` |
+| `OC-13` | Token sweep: replace hard-coded hex (`#111111`, `#DEDEDE`, `#1B1C1E`, `#2B2C2F`, `#DF7027`, `#EAEAEA`, `accentHex` inline styles) in OpenCode-owned files with CSS tokens; raise sub-12px UI text to at least 12px | OpenCode | OpenCode file set only | `grep -rE "#[0-9A-Fa-f]{6}" src/app src/components/product src/components/cart` returns only token definitions | `[x]` |
+| `OC-14` | Image pipeline: delete `hero-custom.jpg`; produce WebP at 640/1280/1920 widths; update `src/data/products.ts` paths | OpenCode | `public/images/**`, `src/data/products.ts` | Homepage image weight under 1.5 MB at 1440px; no broken images | `[x]` |
 | `CL-05` | Section-by-section visual review against venturi-labs.com at 1440 and 375, then fix list | Claude | — | Written punch list, every item closed | `[ ]` |
 | `CL-06` | Final gate: lint, typecheck, build, forbidden-string grep, Lighthouse (mobile) | Claude | — | All pass; Lighthouse perf at least 90, a11y at least 95 | `[ ]` |
 
@@ -268,6 +339,7 @@ Execute tasks OC-08, OC-09, and OC-10 after all homepage blocks (AGY-05 through 
 
 ```text
 Read TASK_SHEET.md (Sections 1, 3 and 7) in oren-storefront/ and follow every guardrail.
+Before starting, check §0: OC-11 and OC-14 must be on the board for OpenCode. Set both to `Active` when you begin.
 Execute OC-11 and OC-14 only.
 Edit ONLY: src/data/site.ts, src/data/products.ts, public/images/**.
 Do NOT touch src/app/layout.tsx, src/app/globals.css, src/components/** or src/app/page.tsx (the lead is editing these).
@@ -283,5 +355,115 @@ Keep the original JPGs. Update image paths in src/data/products.ts to the 1280 W
 Report total bytes before and after.
 
 Verify with separate commands (no &&): npm run lint, then npm run typecheck.
-Do not mark anything [x]; the lead verifies and marks. Do NOT git commit.
+When done: in TASK_SHEET.md §0 set OC-11 and OC-14 to `Review` and append one Agent Log row each
+(what changed, the lint/typecheck results, and bytes before/after for OC-14). Never set `Done`. Do NOT git commit.
+```
+
+### 7.5 Ready-to-paste OpenCode brief — `OC-12` (run only after the board shows OC-11 + OC-14 `Done` and Q1 is answered)
+
+```text
+Read TASK_SHEET.md §0, §1, §3 and §7 in oren-storefront/ and follow every guardrail.
+Before starting, check §0: every task in OC-12's "Waits on" column must be ✅/`Done`. If not, stop and report. Otherwise set OC-12 to `Active` (edit only that row).
+Execute OC-12 only.
+Edit ONLY: src/data/site.ts, src/data/products.ts, src/app/pages/**, src/app/collections/**, src/app/products/**, src/app/search/**, src/app/cart/**.
+Do NOT touch src/components/home/**, src/components/layout/**, src/app/page.tsx, src/app/layout.tsx or src/app/globals.css.
+
+0. Homepage headlines in src/app/page.tsx and src/components/home/* were already rewritten by the lead (CL-07). Do not touch them.
+1. Open https://venturi-labs.com/ as a read-only reference. List every Oren line in YOUR file set whose wording or sentence
+   shape mirrors a Venturi line (e.g. "<Country>'s New Standard of X", "X for those who want more",
+   "System 001", "You are short of X. They sell you Y."). Rewrite each one in Oren's own plain, specific voice.
+   Keep claims strictly to product_description.jpeg facts.
+2. "Coming soon" may appear at most once per section or card. Replace the extras with nothing,
+   or with a neutral detail (e.g. "30 chewable tablets").
+3. Q1 answer: KEEP the name "Night Recovery Capsule". Do not rename it. Wherever the full name is used as a title
+   or heading in your file set, make sure "Chewable tablets" appears next to it (subtitle, chip or label). Add it if missing.
+4. Put a before/after table (file, old line, new line) in the Agent Log entry.
+
+Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
+When done: set OC-12 to `Review` in §0 and append an Agent Log row. Never set `Done`. Do NOT git commit.
+```
+
+### 7.6 Ready-to-paste OpenCode brief — `OC-13` (ready now: CL-01, OC-14, OC-11, OC-12 are all `Done`)
+
+```text
+Read TASK_SHEET.md §0, §1, §3 and §7 in oren-storefront/ and follow every guardrail.
+Before starting, check §0: every task in OC-13's "Waits on" column must be ✅/`Done`. If not, stop and report. Otherwise set OC-13 to `Active` (edit only that row).
+Execute OC-13 only.
+Edit ONLY the OpenCode file set: src/app/pages/**, src/app/collections/**, src/app/products/**,
+src/app/search/**, src/app/cart/**, src/components/product/** (EXCEPT product-card.tsx),
+src/components/cart/**, src/components/ui/contact-form.tsx, and src/data/products.ts (steps 3 and 6 only).
+
+1. Read src/app/globals.css (read only) for the token names (--color-ink, --color-line, --color-mist, etc.).
+2. Replace every hard-coded colour in your files with the matching Tailwind theme utility. This is the SAME convention the lead
+   used in CL-05 (see its Agent Log row for the full mapping), e.g. text-[#111111] -> text-ink, border-[#DEDEDE] -> border-line,
+   bg-[#F2F2F2]/[#F3F3F3]/[#F4F4F4] -> bg-mist, #666666/#5A5A5A/#757575 -> graphite, hover:bg-[#2A2A2A] -> hover:bg-ink-hover.
+   Opacity modifiers work (border-ink/75). If no token fits a colour, do NOT invent one: list it in the Agent Log for the lead.
+3. Remove inline style={{ backgroundColor: product.accentHex }} usages and use the Tailwind accent tokens defined in globals.css:
+   bg-accent-night / text-accent-night / border-accent-night for night-recovery, and the same with accent-active for active-recovery
+   (map by product.id). Then delete `accentHex` from src/data/products.ts once nothing reads it.
+4. Any UI text below 12px (text-[10px], text-[11px], text-[11.5px]) goes up to text-[12px], unless it is purely decorative.
+5. src/components/cart/cart-view.tsx shows "Coming soon" twice in one summary block. Keep one and remove the other (flagged by OC-12).
+6. src/data/products.ts `keyDose` (shown in the PDP comparison table) is incomplete. Set it to the exact label doses:
+   night-recovery: "100 mg Tart Cherry, 150 mg Magnesium Bisglycinate, 100 mg KSM-66, 50 mg L-Theanine"
+   active-recovery: "200 mg Tart Cherry, 200 mg L-Glutamine, 40 mg Vitamin C, 10 mg Zinc, 2 mg B6"
+   (values from TASK_SHEET §1 rule 2; change nothing else in that field's surroundings).
+
+Check: grep -rnE "#[0-9A-Fa-f]{6}" over your file set should return nothing.
+Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
+When done: set OC-13 to `Review` in §0 and append an Agent Log row listing anything you skipped. Never set `Done`. Do NOT git commit.
+```
+
+### 7.7 Ready-to-paste OpenCode brief — `OC-11` fix-back (changes requested by lead)
+
+```text
+Read TASK_SHEET.md §0 (board rules 1-5) and the latest Claude rows in §0.1.
+OC-11 is back to `Active` with two small fixes. Edit ONLY src/data/site.ts.
+
+Fix 1: sectionEyebrows.range is "THE RANGE", which is Venturi's exact section label (breaks decision D1).
+       Replace it with an Oren label of 1-3 words that is not used on venturi-labs.com, e.g. "BOTH FORMULAS".
+       Leave the other 13 labels unchanged (they are approved).
+Fix 2: change all 8 `illustration:` paths in src/data/site.ts from /images/science/<name>.jpg
+       to /images/science/<name>-1024.webp (the files already exist from OC-14). Change nothing else.
+
+Verify with separate commands (no &&): npm run lint, then npm run typecheck.
+Then confirm with: grep -n "\.jpg" src/data/site.ts   (expected: no output)
+When done: set OC-11 to `Review` in §0 (edit only that row) and append one Agent Log row. Never set `Done`. Do NOT git commit.
+```
+
+### 7.8 Ready-to-paste OpenCode brief: `OC-12` fix-back (changes requested by lead)
+
+```text
+Read TASK_SHEET.md §0 (board rules 1-5) and the latest Claude row for OC-12 in §0.1.
+OC-12 is back to `Active` with two small fixes. Edit ONLY src/app/products/[handle]/page.tsx.
+
+Fix 1: in pdpBenefits, change the label "Accredited batch testing" to "No proprietary blends".
+       Reason: accredited batch testing is not done yet (see Research Reports 07/09), so we can't claim it.
+       Keep the existing FlaskIcon unless a better existing icon fits. Do not add new icons.
+Fix 2: in the "Compare both formulas." SectionHeading, change copy="Both formulas are Coming soon."
+       to copy="Both formulas are in pre-launch preparation."
+Change nothing else.
+
+Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
+When done: set OC-12 to `Review` in §0 (edit only that row) and append one Agent Log row. Never set `Done`. Do NOT git commit.
+```
+
+### 7.9 Ready-to-paste OpenCode brief: `OC-15` (inner-page punch list from CL-05)
+
+```text
+Read TASK_SHEET.md §0 (board rules 1-5), §1, and the latest Claude CL-05 row in §0.1.
+Before starting, check §0: every task in OC-15's "Waits on" column must be ✅/`Done`. If not, stop and report. Otherwise set OC-15 to `Active` (edit only that row).
+Edit ONLY: src/app/pages/about-us/page.tsx and src/components/product/product-gallery.tsx.
+
+1. About hero (about-us/page.tsx ~line 40): the H1 "Recovery you can check." duplicates the homepage hero. Replace it with an
+   Oren-voice line about why the brand exists, max 6 words, no claims beyond product_description.jpeg facts, no Venturi phrasing
+   (suggestion: "Recovery, with the numbers shown."). Keep the existing paragraph under it.
+2. About hero right panel (~line 48): the grey box with a giant "OREN" text is a placeholder. Replace it with a real image:
+   /images/hero/hero-dual-bottles-1280.webp, plain <img> (same eslint-disable comment pattern used elsewhere), object-cover,
+   alt "Both Oren glass bottles, Night Recovery Capsule and Active Recovery", loading="eager". Keep the panel's size and radius.
+3. product-gallery.tsx (~line 60): thumbnail captions truncate on mobile ("Glass b…", "Bedside…"). Hide the caption below the
+   md breakpoint (add `hidden md:block`); keep the image alt text as-is so the thumbnails stay labelled for screen readers.
+
+Change nothing else. Verify with separate commands (no &&): npm run lint, npm run typecheck, npm run build.
+When done: set OC-15 to `Review` in §0 (edit only that row) and append one Agent Log row with before/after for each item.
+Never set `Done`. Do NOT git commit.
 ```

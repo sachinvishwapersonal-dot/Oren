@@ -2,7 +2,8 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
 
   --color-ink: #111111;
   --color-ink-soft: #5a5a5a;
@@ -13,6 +14,20 @@
   --color-graphite: #5a5a5a;
   --color-signal: #111111;
   --color-signal-dark: #000000;
+
+  /* Extended neutrals (CL-05 token sweep). */
+  --color-ink-hover: #2a2a2a;
+  --color-ink-body: #333333;
+  --color-night: #050505;
+  --color-night-raised: #171717;
+  --color-on-dark-muted: #a0a3a6;
+  --color-paper-soft: #fafafa;
+  --color-pill: #2b2c2f;
+  --color-pill-hero: #1b1c1e;
+
+  /* Product accents: formula micro-pills and stripes only, never buttons or page fills. */
+  --color-accent-night: #b3263e;
+  --color-accent-active: #1b4332;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -73,6 +88,16 @@ select:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
+}
+
+/* OREN wordmark: Archivo at 125% width, Bold, uppercase, +0.28em (Brand Guidelines v0.1). */
+.font-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
 .button-shape {

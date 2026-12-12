@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { anatomyIngredients } from "@/data/site";
-import { Container } from "@/components/ui/primitives";
+import { anatomyIngredients, sectionEyebrows } from "@/data/site";
+import { Container, Eyebrow } from "@/components/ui/primitives";
 
 const shortTabLabels = [
   "Tart Cherry",
@@ -43,12 +43,13 @@ export function MagnesiumTabs() {
     >
       <Container>
         <div className="mx-auto flex max-w-[720px] flex-col items-center text-center">
-          <h2 className="m-0 max-w-[20ch] text-balance text-[clamp(28px,4.5vw,48px)] font-light leading-[1.08] tracking-[-0.03em] text-[#111111]">
+          <Eyebrow className="mb-4">{sectionEyebrows.anatomy}</Eyebrow>
+          <h2 className="m-0 max-w-[20ch] text-balance text-[clamp(28px,4.5vw,48px)] font-light leading-[1.08] tracking-[-0.03em] text-ink">
             Four actives, each with a clear job
           </h2>
         </div>
 
-        <div className="mt-10 border-t border-[#111111]/20 pt-8 md:mt-12 md:pt-12">
+        <div className="mt-10 border-t border-ink/20 pt-8 md:mt-12 md:pt-12">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div className="flex flex-col items-center">
               <div className="flex aspect-square w-full max-w-[380px] items-center justify-center bg-white p-6">
@@ -56,16 +57,17 @@ export function MagnesiumTabs() {
                 <img
                   src={item.illustration}
                   alt={item.alt}
+                  loading="lazy"
                   className="h-full max-h-[300px] w-full object-contain mix-blend-multiply"
                 />
               </div>
-              <p className="m-0 mt-4 text-center text-[12px] font-normal text-[#666666]">
+              <p className="m-0 mt-4 text-center text-[12px] font-normal text-graphite">
                 {item.whereItWorks}
               </p>
             </div>
 
             <div>
-              <p className="m-0 text-[13px] font-light text-[#666666]">
+              <p className="m-0 text-[13px] font-light text-graphite">
                 Pick an ingredient to see what it does and where it works.
               </p>
 
@@ -92,8 +94,8 @@ export function MagnesiumTabs() {
                       onKeyDown={(event) => onKeyDown(event, index)}
                       className={`rounded-[3px] border px-3 py-2.5 text-center text-[12px] font-normal transition-colors duration-150 ${
                         selected
-                          ? "border-[#111111] bg-[#111111] text-white"
-                          : "border-[#111111]/35 bg-white text-[#111111] hover:border-[#111111]"
+                          ? "border-ink bg-ink text-white"
+                          : "border-ink/35 bg-white text-ink hover:border-ink"
                       }`}
                     >
                       {shortTabLabels[index] ?? entry.title}
@@ -108,23 +110,23 @@ export function MagnesiumTabs() {
                 aria-labelledby={`ingredient-tab-${item.id}`}
                 className="mt-6"
               >
-                <p className="m-0 text-[12px] font-normal text-[#666666]">
+                <p className="m-0 text-[12px] font-normal text-graphite">
                   {item.dose}
                 </p>
 
-                <h3 className="m-0 mt-2 text-[26px] font-light leading-[1.1] tracking-[-0.02em] text-[#111111] md:text-[32px]">
+                <h3 className="m-0 mt-2 text-[26px] font-light leading-[1.1] tracking-[-0.02em] text-ink md:text-[32px]">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 max-w-[48ch] text-[15px] font-light leading-[1.55] text-[#333333]">
+                <p className="mt-3 max-w-[48ch] text-[15px] font-light leading-[1.55] text-ink-body">
                   {item.copy}
                 </p>
 
-                <div className="mt-6 rounded-[4px] border border-[#E5E5E5] bg-white px-5 py-4">
-                  <p className="m-0 text-[12px] font-normal text-[#757575]">
+                <div className="mt-6 rounded-[4px] border border-silver bg-white px-5 py-4">
+                  <p className="m-0 text-[12px] font-normal text-graphite">
                     What you feel
                   </p>
-                  <p className="m-0 mt-1.5 text-[15px] font-normal text-[#111111]">
+                  <p className="m-0 mt-1.5 text-[15px] font-normal text-ink">
                     {item.whatYouFeel}
                   </p>
                 </div>
@@ -132,7 +134,7 @@ export function MagnesiumTabs() {
                 <div className="mt-6">
                   <Link
                     href="/collections/all-products"
-                    className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-[#111111] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#2A2A2A]"
+                    className="inline-flex h-[42px] items-center justify-center rounded-[3px] bg-ink px-7 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-ink-hover"
                   >
                     Explore both formulas
                   </Link>
